@@ -1,0 +1,37 @@
+{
+  "cases": [
+    [
+      "Colour",
+      {
+        "disk": "Amber",
+        "ring": "Blue"
+      }
+    ],
+    [
+      "Altitude",
+      {}
+    ],
+    [
+      "Disk radius",
+      {
+        "disk": "42 km"
+      }
+    ]
+  ],
+  "docs": {
+    "disk.txt": "39c24b6c253d8fa05c5cdf88631b8edbd70674811aae06d3bd22e9b16606022e",
+    "ring.txt": "f86ebac4f322f2375fe6683fa86f22a73507a6e74ef8819fe96348c7d2f22d3d"
+  },
+  "code": {
+    "run.py": "e13d70748df17b21730d59658ced61bf9eab77bbb3d589cd88544f1cd71593ac",
+    "decisions.py": "5b752b5e37a48ebd17badb259bc28115fe66e363f78a1faaa29fb060aaff1958",
+    "documents.py": "73fab4175b3568baadad2ef0d0499723362c2e7b46f03f7d37b458f282a48f13",
+    "evidence.py": "afe04faa88441f746e090b446c321cd39dde4c883c77c2cafe60cf45f75ce78e",
+    "generation.py": "fcd2743d115bad66faf565e79620d3621c4fa96c4cec92d62004364d5e9dc2c5",
+    "local_v2.py": "9319834e6f0a58d442aabcb7ed01bf2c043d1964a95bf115807705b4f22c0f7c",
+    "qa.py": "36af6c80f16af8280de0694aeac6029669fd99d1b187b94e064f1d16a71c7b94",
+    "retrieval.py": "1140e88e84b6ba078fdfc7ca695077886ac001060f1754948ef111e1f9983984",
+    "server.py": "b24d28f149a54427b953bd09eea62eeb777b75a4fa82fbaf1ec44c1d0235738a",
+    "__init__.py": "095f3342234ba72cccd3134b3ecfadfb97da7aac8c64c1a6e833a9183da9d094"
+  }
+}

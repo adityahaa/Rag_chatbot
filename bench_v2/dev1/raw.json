@@ -1,0 +1,1162 @@
+[
+ {
+  "method": "semantic",
+  "j": 0,
+  "metrics": {
+   "ms": 20.97,
+   "chars": 39,
+   "extra": 0,
+   "abstain": false,
+   "conflict": false,
+   "gap": false,
+   "claims": 2,
+   "supported": 2,
+   "r3": 1.0,
+   "rr": 1.0,
+   "complete": true,
+   "facts": 1.0
+  },
+  "answer": {
+   "query": "Colour",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96",
+    "19d32fd6816fd9b4"
+   ],
+   "terms": [
+    "colour"
+   ],
+   "text": "Matching excerpts",
+   "rows": [
+    {
+     "source": 1,
+     "field": "colour",
+     "quote": "Colour: Blue",
+     "doc": "ring.txt",
+     "product": "Ring",
+     "chunk": "19d32fd6816fd9b4:0:0",
+     "difference": false,
+     "shared": false
+    },
+    {
+     "source": 2,
+     "field": "colour",
+     "quote": "Colour: Amber",
+     "doc": "disk.txt",
+     "product": "Disk",
+     "chunk": "6dc051d86844ca96:0:0",
+     "difference": false,
+     "shared": false
+    }
+   ],
+   "gaps": [],
+   "citations": [
+    {
+     "id": "19d32fd6816fd9b4:0:0",
+     "text": "Colour: Blue",
+     "doc_id": "19d32fd6816fd9b4",
+     "name": "ring.txt",
+     "product": "Ring",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 12,
+     "retrieval_score": 0.6144686341285706,
+     "method": "semantic"
+    },
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.4493345618247986,
+     "method": "semantic"
+    }
+   ],
+   "warning": "",
+   "method": "semantic",
+   "follow": false,
+   "probes": 0,
+   "candidates": 2,
+   "retrieval_ms": 20.97
+  }
+ },
+ {
+  "method": "semantic",
+  "j": 1,
+  "metrics": {
+   "ms": 13.63,
+   "chars": 39,
+   "extra": 0,
+   "abstain": true,
+   "conflict": false,
+   "gap": true,
+   "claims": 0,
+   "supported": 0
+  },
+  "answer": {
+   "query": "Altitude",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96",
+    "19d32fd6816fd9b4"
+   ],
+   "terms": [
+    "altitude"
+   ],
+   "text": "No matching evidence found.",
+   "rows": [],
+   "gaps": [
+    "disk.txt \u00b7 altitude",
+    "ring.txt \u00b7 altitude"
+   ],
+   "citations": [
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.094931960105896,
+     "method": "semantic"
+    },
+    {
+     "id": "19d32fd6816fd9b4:0:0",
+     "text": "Colour: Blue",
+     "doc_id": "19d32fd6816fd9b4",
+     "name": "ring.txt",
+     "product": "Ring",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 12,
+     "retrieval_score": -0.0067817517556250095,
+     "method": "semantic"
+    }
+   ],
+   "warning": "",
+   "method": "semantic",
+   "follow": false,
+   "probes": 0,
+   "candidates": 2,
+   "retrieval_ms": 13.63
+  }
+ },
+ {
+  "method": "semantic",
+  "j": 2,
+  "metrics": {
+   "ms": 28.9,
+   "chars": 27,
+   "extra": 0,
+   "abstain": false,
+   "conflict": false,
+   "gap": false,
+   "claims": 1,
+   "supported": 1,
+   "r3": 1.0,
+   "rr": 1.0,
+   "complete": true,
+   "facts": 1.0
+  },
+  "answer": {
+   "query": "Disk radius",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96"
+   ],
+   "terms": [
+    "radius"
+   ],
+   "text": "Matching excerpts",
+   "rows": [
+    {
+     "source": 1,
+     "field": "radius",
+     "quote": "Radius: 42 km",
+     "doc": "disk.txt",
+     "product": "Disk",
+     "chunk": "6dc051d86844ca96:0:0",
+     "difference": false,
+     "shared": false
+    }
+   ],
+   "gaps": [],
+   "citations": [
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.5735355019569397,
+     "method": "semantic"
+    }
+   ],
+   "warning": "",
+   "method": "semantic",
+   "follow": false,
+   "probes": 0,
+   "candidates": 1,
+   "retrieval_ms": 28.9
+  }
+ },
+ {
+  "method": "keyword",
+  "j": 0,
+  "metrics": {
+   "ms": 0.25,
+   "chars": 39,
+   "extra": 0,
+   "abstain": false,
+   "conflict": false,
+   "gap": false,
+   "claims": 2,
+   "supported": 2,
+   "r3": 1.0,
+   "rr": 1.0,
+   "complete": true,
+   "facts": 1.0
+  },
+  "answer": {
+   "query": "Colour",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96",
+    "19d32fd6816fd9b4"
+   ],
+   "terms": [
+    "colour"
+   ],
+   "text": "Matching excerpts",
+   "rows": [
+    {
+     "source": 1,
+     "field": "colour",
+     "quote": "Colour: Blue",
+     "doc": "ring.txt",
+     "product": "Ring",
+     "chunk": "19d32fd6816fd9b4:0:0",
+     "difference": false,
+     "shared": false
+    },
+    {
+     "source": 2,
+     "field": "colour",
+     "quote": "Colour: Amber",
+     "doc": "disk.txt",
+     "product": "Disk",
+     "chunk": "6dc051d86844ca96:0:0",
+     "difference": false,
+     "shared": false
+    }
+   ],
+   "gaps": [],
+   "citations": [
+    {
+     "id": "19d32fd6816fd9b4:0:0",
+     "text": "Colour: Blue",
+     "doc_id": "19d32fd6816fd9b4",
+     "name": "ring.txt",
+     "product": "Ring",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 12,
+     "retrieval_score": 0.21449594916935832,
+     "method": "keyword"
+    },
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.15854048416865615,
+     "method": "keyword"
+    }
+   ],
+   "warning": "",
+   "method": "keyword",
+   "follow": false,
+   "probes": 0,
+   "candidates": 2,
+   "retrieval_ms": 0.25
+  }
+ },
+ {
+  "method": "keyword",
+  "j": 1,
+  "metrics": {
+   "ms": 0.12,
+   "chars": 39,
+   "extra": 0,
+   "abstain": true,
+   "conflict": false,
+   "gap": true,
+   "claims": 0,
+   "supported": 0
+  },
+  "answer": {
+   "query": "Altitude",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96",
+    "19d32fd6816fd9b4"
+   ],
+   "terms": [
+    "altitude"
+   ],
+   "text": "No matching evidence found.",
+   "rows": [],
+   "gaps": [
+    "disk.txt \u00b7 altitude",
+    "ring.txt \u00b7 altitude"
+   ],
+   "citations": [
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.0,
+     "method": "keyword"
+    },
+    {
+     "id": "19d32fd6816fd9b4:0:0",
+     "text": "Colour: Blue",
+     "doc_id": "19d32fd6816fd9b4",
+     "name": "ring.txt",
+     "product": "Ring",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 12,
+     "retrieval_score": 0.0,
+     "method": "keyword"
+    }
+   ],
+   "warning": "",
+   "method": "keyword",
+   "follow": false,
+   "probes": 0,
+   "candidates": 2,
+   "retrieval_ms": 0.12
+  }
+ },
+ {
+  "method": "keyword",
+  "j": 2,
+  "metrics": {
+   "ms": 0.11,
+   "chars": 27,
+   "extra": 0,
+   "abstain": false,
+   "conflict": false,
+   "gap": false,
+   "claims": 1,
+   "supported": 1,
+   "r3": 1.0,
+   "rr": 1.0,
+   "complete": true,
+   "facts": 1.0
+  },
+  "answer": {
+   "query": "Disk radius",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96"
+   ],
+   "terms": [
+    "radius"
+   ],
+   "text": "Matching excerpts",
+   "rows": [
+    {
+     "source": 1,
+     "field": "radius",
+     "quote": "Radius: 42 km",
+     "doc": "disk.txt",
+     "product": "Disk",
+     "chunk": "6dc051d86844ca96:0:0",
+     "difference": false,
+     "shared": false
+    }
+   ],
+   "gaps": [],
+   "citations": [
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 1.205473357495557,
+     "method": "keyword"
+    }
+   ],
+   "warning": "",
+   "method": "keyword",
+   "follow": false,
+   "probes": 0,
+   "candidates": 1,
+   "retrieval_ms": 0.11
+  }
+ },
+ {
+  "method": "hybrid",
+  "j": 0,
+  "metrics": {
+   "ms": 15.22,
+   "chars": 39,
+   "extra": 0,
+   "abstain": false,
+   "conflict": false,
+   "gap": false,
+   "claims": 2,
+   "supported": 2,
+   "r3": 1.0,
+   "rr": 1.0,
+   "complete": true,
+   "facts": 1.0
+  },
+  "answer": {
+   "query": "Colour",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96",
+    "19d32fd6816fd9b4"
+   ],
+   "terms": [
+    "colour"
+   ],
+   "text": "Matching excerpts",
+   "rows": [
+    {
+     "source": 1,
+     "field": "colour",
+     "quote": "Colour: Blue",
+     "doc": "ring.txt",
+     "product": "Ring",
+     "chunk": "19d32fd6816fd9b4:0:0",
+     "difference": false,
+     "shared": false
+    },
+    {
+     "source": 2,
+     "field": "colour",
+     "quote": "Colour: Amber",
+     "doc": "disk.txt",
+     "product": "Disk",
+     "chunk": "6dc051d86844ca96:0:0",
+     "difference": false,
+     "shared": false
+    }
+   ],
+   "gaps": [],
+   "citations": [
+    {
+     "id": "19d32fd6816fd9b4:0:0",
+     "text": "Colour: Blue",
+     "doc_id": "19d32fd6816fd9b4",
+     "name": "ring.txt",
+     "product": "Ring",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 12,
+     "retrieval_score": 0.03278688524590164,
+     "method": "hybrid"
+    },
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.03225806451612903,
+     "method": "hybrid"
+    }
+   ],
+   "warning": "",
+   "method": "hybrid",
+   "follow": false,
+   "probes": 0,
+   "candidates": 2,
+   "retrieval_ms": 15.22
+  }
+ },
+ {
+  "method": "hybrid",
+  "j": 1,
+  "metrics": {
+   "ms": 15.24,
+   "chars": 39,
+   "extra": 0,
+   "abstain": true,
+   "conflict": false,
+   "gap": true,
+   "claims": 0,
+   "supported": 0
+  },
+  "answer": {
+   "query": "Altitude",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96",
+    "19d32fd6816fd9b4"
+   ],
+   "terms": [
+    "altitude"
+   ],
+   "text": "No matching evidence found.",
+   "rows": [],
+   "gaps": [
+    "disk.txt \u00b7 altitude",
+    "ring.txt \u00b7 altitude"
+   ],
+   "citations": [
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.03278688524590164,
+     "method": "hybrid"
+    },
+    {
+     "id": "19d32fd6816fd9b4:0:0",
+     "text": "Colour: Blue",
+     "doc_id": "19d32fd6816fd9b4",
+     "name": "ring.txt",
+     "product": "Ring",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 12,
+     "retrieval_score": 0.03225806451612903,
+     "method": "hybrid"
+    }
+   ],
+   "warning": "",
+   "method": "hybrid",
+   "follow": false,
+   "probes": 0,
+   "candidates": 2,
+   "retrieval_ms": 15.24
+  }
+ },
+ {
+  "method": "hybrid",
+  "j": 2,
+  "metrics": {
+   "ms": 18.3,
+   "chars": 27,
+   "extra": 0,
+   "abstain": false,
+   "conflict": false,
+   "gap": false,
+   "claims": 1,
+   "supported": 1,
+   "r3": 1.0,
+   "rr": 1.0,
+   "complete": true,
+   "facts": 1.0
+  },
+  "answer": {
+   "query": "Disk radius",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96"
+   ],
+   "terms": [
+    "radius"
+   ],
+   "text": "Matching excerpts",
+   "rows": [
+    {
+     "source": 1,
+     "field": "radius",
+     "quote": "Radius: 42 km",
+     "doc": "disk.txt",
+     "product": "Disk",
+     "chunk": "6dc051d86844ca96:0:0",
+     "difference": false,
+     "shared": false
+    }
+   ],
+   "gaps": [],
+   "citations": [
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.03278688524590164,
+     "method": "hybrid"
+    }
+   ],
+   "warning": "",
+   "method": "hybrid",
+   "follow": false,
+   "probes": 0,
+   "candidates": 1,
+   "retrieval_ms": 18.3
+  }
+ },
+ {
+  "method": "rerank",
+  "j": 0,
+  "metrics": {
+   "ms": 109.75,
+   "chars": 39,
+   "extra": 0,
+   "abstain": false,
+   "conflict": false,
+   "gap": false,
+   "claims": 2,
+   "supported": 2,
+   "r3": 1.0,
+   "rr": 1.0,
+   "complete": true,
+   "facts": 1.0
+  },
+  "answer": {
+   "query": "Colour",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96",
+    "19d32fd6816fd9b4"
+   ],
+   "terms": [
+    "colour"
+   ],
+   "text": "Matching excerpts",
+   "rows": [
+    {
+     "source": 1,
+     "field": "colour",
+     "quote": "Colour: Blue",
+     "doc": "ring.txt",
+     "product": "Ring",
+     "chunk": "19d32fd6816fd9b4:0:0",
+     "difference": false,
+     "shared": false
+    },
+    {
+     "source": 2,
+     "field": "colour",
+     "quote": "Colour: Amber",
+     "doc": "disk.txt",
+     "product": "Disk",
+     "chunk": "6dc051d86844ca96:0:0",
+     "difference": false,
+     "shared": false
+    }
+   ],
+   "gaps": [],
+   "citations": [
+    {
+     "id": "19d32fd6816fd9b4:0:0",
+     "text": "Colour: Blue",
+     "doc_id": "19d32fd6816fd9b4",
+     "name": "ring.txt",
+     "product": "Ring",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 12,
+     "retrieval_score": 0.03278688524590164,
+     "method": "hybrid",
+     "rank_score": 6.06143045425415
+    },
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.03225806451612903,
+     "method": "hybrid",
+     "rank_score": -3.2574148178100586
+    }
+   ],
+   "warning": "",
+   "method": "rerank",
+   "follow": false,
+   "probes": 0,
+   "candidates": 2,
+   "retrieval_ms": 109.75
+  }
+ },
+ {
+  "method": "rerank",
+  "j": 1,
+  "metrics": {
+   "ms": 19.22,
+   "chars": 39,
+   "extra": 0,
+   "abstain": true,
+   "conflict": false,
+   "gap": true,
+   "claims": 0,
+   "supported": 0
+  },
+  "answer": {
+   "query": "Altitude",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96",
+    "19d32fd6816fd9b4"
+   ],
+   "terms": [
+    "altitude"
+   ],
+   "text": "No matching evidence found.",
+   "rows": [],
+   "gaps": [
+    "disk.txt \u00b7 altitude",
+    "ring.txt \u00b7 altitude"
+   ],
+   "citations": [
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.03278688524590164,
+     "method": "hybrid",
+     "rank_score": -11.207433700561523
+    },
+    {
+     "id": "19d32fd6816fd9b4:0:0",
+     "text": "Colour: Blue",
+     "doc_id": "19d32fd6816fd9b4",
+     "name": "ring.txt",
+     "product": "Ring",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 12,
+     "retrieval_score": 0.03225806451612903,
+     "method": "hybrid",
+     "rank_score": -11.505632400512695
+    }
+   ],
+   "warning": "",
+   "method": "rerank",
+   "follow": false,
+   "probes": 0,
+   "candidates": 2,
+   "retrieval_ms": 19.22
+  }
+ },
+ {
+  "method": "rerank",
+  "j": 2,
+  "metrics": {
+   "ms": 17.36,
+   "chars": 27,
+   "extra": 0,
+   "abstain": false,
+   "conflict": false,
+   "gap": false,
+   "claims": 1,
+   "supported": 1,
+   "r3": 1.0,
+   "rr": 1.0,
+   "complete": true,
+   "facts": 1.0
+  },
+  "answer": {
+   "query": "Disk radius",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96"
+   ],
+   "terms": [
+    "radius"
+   ],
+   "text": "Matching excerpts",
+   "rows": [
+    {
+     "source": 1,
+     "field": "radius",
+     "quote": "Radius: 42 km",
+     "doc": "disk.txt",
+     "product": "Disk",
+     "chunk": "6dc051d86844ca96:0:0",
+     "difference": false,
+     "shared": false
+    }
+   ],
+   "gaps": [],
+   "citations": [
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.03278688524590164,
+     "method": "hybrid",
+     "rank_score": 9.19467544555664
+    }
+   ],
+   "warning": "",
+   "method": "rerank",
+   "follow": false,
+   "probes": 0,
+   "candidates": 1,
+   "retrieval_ms": 17.36
+  }
+ },
+ {
+  "method": "adaptive",
+  "j": 0,
+  "metrics": {
+   "ms": 23.8,
+   "chars": 39,
+   "extra": 0,
+   "abstain": false,
+   "conflict": false,
+   "gap": false,
+   "claims": 2,
+   "supported": 2,
+   "r3": 1.0,
+   "rr": 1.0,
+   "complete": true,
+   "facts": 1.0
+  },
+  "answer": {
+   "query": "Colour",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96",
+    "19d32fd6816fd9b4"
+   ],
+   "terms": [
+    "colour"
+   ],
+   "text": "Matching excerpts",
+   "rows": [
+    {
+     "source": 1,
+     "field": "colour",
+     "quote": "Colour: Blue",
+     "doc": "ring.txt",
+     "product": "Ring",
+     "chunk": "19d32fd6816fd9b4:0:0",
+     "difference": false,
+     "shared": false
+    },
+    {
+     "source": 2,
+     "field": "colour",
+     "quote": "Colour: Amber",
+     "doc": "disk.txt",
+     "product": "Disk",
+     "chunk": "6dc051d86844ca96:0:0",
+     "difference": false,
+     "shared": false
+    }
+   ],
+   "gaps": [],
+   "citations": [
+    {
+     "id": "19d32fd6816fd9b4:0:0",
+     "text": "Colour: Blue",
+     "doc_id": "19d32fd6816fd9b4",
+     "name": "ring.txt",
+     "product": "Ring",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 12,
+     "retrieval_score": 0.03278688524590164,
+     "method": "hybrid",
+     "rank_score": 6.06143045425415
+    },
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.03225806451612903,
+     "method": "hybrid",
+     "rank_score": -3.2574148178100586
+    }
+   ],
+   "warning": "",
+   "method": "adaptive",
+   "follow": false,
+   "probes": 0,
+   "candidates": 2,
+   "retrieval_ms": 23.8
+  }
+ },
+ {
+  "method": "adaptive",
+  "j": 1,
+  "metrics": {
+   "ms": 36.67,
+   "chars": 39,
+   "extra": 4,
+   "abstain": true,
+   "conflict": false,
+   "gap": true,
+   "claims": 0,
+   "supported": 0
+  },
+  "answer": {
+   "query": "Altitude",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96",
+    "19d32fd6816fd9b4"
+   ],
+   "terms": [
+    "altitude"
+   ],
+   "text": "No matching evidence found.",
+   "rows": [],
+   "gaps": [
+    "disk.txt \u00b7 altitude",
+    "ring.txt \u00b7 altitude"
+   ],
+   "citations": [
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.03278688524590164,
+     "method": "hybrid",
+     "rank_score": -11.207433700561523
+    },
+    {
+     "id": "19d32fd6816fd9b4:0:0",
+     "text": "Colour: Blue",
+     "doc_id": "19d32fd6816fd9b4",
+     "name": "ring.txt",
+     "product": "Ring",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 12,
+     "retrieval_score": 0.03225806451612903,
+     "method": "hybrid",
+     "rank_score": -11.505632400512695
+    }
+   ],
+   "warning": "",
+   "method": "adaptive",
+   "follow": false,
+   "probes": 4,
+   "candidates": 2,
+   "retrieval_ms": 36.67
+  }
+ },
+ {
+  "method": "adaptive",
+  "j": 2,
+  "metrics": {
+   "ms": 21.41,
+   "chars": 27,
+   "extra": 0,
+   "abstain": false,
+   "conflict": false,
+   "gap": false,
+   "claims": 1,
+   "supported": 1,
+   "r3": 1.0,
+   "rr": 1.0,
+   "complete": true,
+   "facts": 1.0
+  },
+  "answer": {
+   "query": "Disk radius",
+   "scope": "",
+   "ids": [
+    "6dc051d86844ca96"
+   ],
+   "terms": [
+    "radius"
+   ],
+   "text": "Matching excerpts",
+   "rows": [
+    {
+     "source": 1,
+     "field": "radius",
+     "quote": "Radius: 42 km",
+     "doc": "disk.txt",
+     "product": "Disk",
+     "chunk": "6dc051d86844ca96:0:0",
+     "difference": false,
+     "shared": false
+    }
+   ],
+   "gaps": [],
+   "citations": [
+    {
+     "id": "6dc051d86844ca96:0:0",
+     "text": "Colour: Amber\nRadius: 42 km",
+     "doc_id": "6dc051d86844ca96",
+     "name": "disk.txt",
+     "product": "Disk",
+     "source_url": "",
+     "source_date": null,
+     "synthetic": false,
+     "page": null,
+     "section": "Text / rows",
+     "start": 0,
+     "end": 27,
+     "retrieval_score": 0.03278688524590164,
+     "method": "hybrid",
+     "rank_score": 9.19467544555664
+    }
+   ],
+   "warning": "",
+   "method": "adaptive",
+   "follow": false,
+   "probes": 0,
+   "candidates": 1,
+   "retrieval_ms": 21.41
+  }
+ }
+]

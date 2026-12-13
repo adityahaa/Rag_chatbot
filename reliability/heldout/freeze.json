@@ -1,0 +1,206 @@
+{
+ "docs": {
+  "Falcon": "Range: 90 km\nBattery: 24 Wh\nWarranty: 18 months",
+  "Piper": "Range: 70 km\nBattery: 30 Wh\nWarranty: Not specified",
+  "Manual": "The filter requires cleaning every April. Replace the seal after 300 cycles.",
+  "Bulletin": "The filter requires cleaning every October. Inspect the casing weekly.",
+  "Harbor@1": "Departure: 07:40 UTC\nPlatform: 2",
+  "Harbor@2": "Departure: 08:05 UTC\nPlatform: 2",
+  "Ivory": "Cancellation: 48 hours before arrival\nBreakfast: included\nParking: EUR 15 daily",
+  "Onyx": "Cancellation: nonrefundable\nBreakfast: EUR 8\nParking: free",
+  "Grove": "The reading room closes at midnight. Visitors must carry photo identification.",
+  "Elm": "The reading room closes at sunset. Visitors may borrow three books.",
+  "base64@b64encode": "b64encode - Encode the bytes-like object s using Base64 and return a bytes object.",
+  "base64@b64decode": "b64decode - Decode the Base64 encoded bytes-like object or ASCII string s.",
+  "base64@b32encode": "b32encode - Encode the bytes-like objects using base32 and return a bytes object.",
+  "base64@b85decode": "b85decode - Decode the base85-encoded bytes-like object or ASCII string b The result is returned as a bytes object.",
+  "bisect@bisect_left": "bisect_left - Return the index where to insert item x in list a, assuming a is sorted.",
+  "bisect@bisect_right": "bisect_right - Return the index where to insert item x in list a, assuming a is sorted.",
+  "bisect@insort_left": "insort_left - Insert item x in list a, and keep it sorted assuming a is sorted.",
+  "bisect@insort_right": "insort_right - Insert item x in list a, and keep it sorted assuming a is sorted.",
+  "glob@glob": "glob - Return a list of paths matching a pathname pattern.",
+  "glob@iglob": "iglob - Return an iterator which yields the paths matching a pathname pattern.",
+  "glob@escape": "escape - Escape all special characters.",
+  "fnmatch@fnmatch": "fnmatch - Test whether FILENAME matches PATTERN.",
+  "fnmatch@fnmatchcase": "fnmatchcase - Test whether FILENAME matches PATTERN, including case.",
+  "fnmatch@filter": "filter - Construct a list from those elements of the iterable NAMES that match PAT."
+ },
+ "cases": [
+  [
+   "What is Falcon battery?",
+   "Falcon=24 Wh"
+  ],
+  [
+   "Compare Falcon and Piper range",
+   "Falcon=90 km;Piper=70 km"
+  ],
+  [
+   "Which has greater range, Falcon or Piper?",
+   "Falcon=90 km;Piper=70 km"
+  ],
+  [
+   "Compare Falcon and Piper warranty",
+   "Falcon=18 months"
+  ],
+  [
+   "Piper warranty?",
+   ""
+  ],
+  [
+   "Falcon battery replacement fee?",
+   ""
+  ],
+  [
+   "Compare battery and range across Falcon and Piper",
+   "Falcon=24 Wh;Falcon=90 km;Piper=30 Wh;Piper=70 km"
+  ],
+  [
+   "What about battery?",
+   "Piper=30 Wh",
+   "Piper range"
+  ],
+  [
+   "When does the Manual require seal replacement?",
+   "Manual=300 cycles"
+  ],
+  [
+   "Compare filter cleaning across Manual and Bulletin",
+   "Manual=April;Bulletin=October"
+  ],
+  [
+   "How often is the casing inspected in Bulletin?",
+   "Bulletin=weekly"
+  ],
+  [
+   "Bulletin cleaning solvent brand?",
+   ""
+  ],
+  [
+   "Compare Harbor departure across versions",
+   "Harbor@1=07:40 UTC;Harbor@2=08:05 UTC"
+  ],
+  [
+   "Harbor platform?",
+   "Harbor@1=2;Harbor@2=2"
+  ],
+  [
+   "Harbor departure delay compensation?",
+   ""
+  ],
+  [
+   "Which departure works for my itinerary?",
+   ""
+  ],
+  [
+   "How much is Ivory parking?",
+   "Ivory=EUR 15 daily"
+  ],
+  [
+   "Compare cancellation across Ivory and Onyx",
+   "Ivory=48 hours;Onyx=nonrefundable"
+  ],
+  [
+   "What about breakfast?",
+   "Onyx=EUR 8",
+   "Onyx parking"
+  ],
+  [
+   "Ivory cancellation exception policy?",
+   ""
+  ],
+  [
+   "Compare parking and breakfast across Ivory and Onyx",
+   "Ivory=EUR 15 daily;Ivory=included;Onyx=free;Onyx=EUR 8"
+  ],
+  [
+   "Is Onyx my best choice?",
+   ""
+  ],
+  [
+   "When does the Grove reading room close?",
+   "Grove=midnight"
+  ],
+  [
+   "What must Grove visitors carry?",
+   "Grove=photo identification"
+  ],
+  [
+   "How many books may Elm visitors borrow?",
+   "Elm=three books"
+  ],
+  [
+   "Compare reading room closing times for Grove and Elm",
+   "Grove=midnight;Elm=sunset"
+  ],
+  [
+   "Elm overdue book fee?",
+   ""
+  ],
+  [
+   "What is the Grove building address?",
+   ""
+  ],
+  [
+   "What does base64.b64encode do?",
+   "base64@b64encode=Encode the bytes-like object s using Base64 and return a bytes object"
+  ],
+  [
+   "Which function Decode the Base64 encoded bytes-like object or ASCII string s?",
+   "base64@b64decode=b64decode"
+  ],
+  [
+   "What does base64.b32encode do?",
+   "base64@b32encode=Encode the bytes-like objects using base32 and return a bytes object"
+  ],
+  [
+   "Which function Decode the base85-encoded bytes-like object or ASCII string b The result is returned as a bytes object?",
+   "base64@b85decode=b85decode"
+  ],
+  [
+   "What does bisect.bisect_left do?",
+   "bisect@bisect_left=Return the index where to insert item x in list a, assuming a is sorted"
+  ],
+  [
+   "What does bisect.bisect_right do?",
+   "bisect@bisect_right=Return the index where to insert item x in list a, assuming a is sorted"
+  ],
+  [
+   "What does bisect.insort_left do?",
+   "bisect@insort_left=Insert item x in list a, and keep it sorted assuming a is sorted"
+  ],
+  [
+   "What does bisect.insort_right do?",
+   "bisect@insort_right=Insert item x in list a, and keep it sorted assuming a is sorted"
+  ],
+  [
+   "What does glob.glob do?",
+   "glob@glob=Return a list of paths matching a pathname pattern"
+  ],
+  [
+   "Which function Return an iterator which yields the paths matching a pathname pattern?",
+   "glob@iglob=iglob"
+  ],
+  [
+   "What does glob.escape do?",
+   "glob@escape=Escape all special characters"
+  ],
+  [
+   "What does fnmatch.fnmatch do?",
+   "fnmatch@fnmatch=Test whether FILENAME matches PATTERN"
+  ],
+  [
+   "Which function Test whether FILENAME matches PATTERN, including case?",
+   "fnmatch@fnmatchcase=fnmatchcase"
+  ],
+  [
+   "What does fnmatch.filter do?",
+   "fnmatch@filter=Construct a list from those elements of the iterable NAMES that match PAT"
+  ]
+ ],
+ "hashes": {
+  "run.py": "252e4700de8be98335c3d5591a618bf227d741a5dfcde26b02763e659c72af1e",
+  "baseline.py": "4ccb2a8a3fd5da0755c5ca248e1bcc3e48a4edb50187751214d5a5e2b400df1b",
+  "qa.py": "d1ec8a55814e311a05fae9da3e46431b7977eaa4e26bc90ea4fa2484bc73565c",
+  "retrieval.py": "415734b18b9a11c597552dc8ef30297248b940a561d75cda6879d5de23b588d3"
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "adaptive vs hybrid complete": [
+  141,
+  0.0213,
+  -0.0071,
+  0.0567
+ ],
+ "adaptive vs hybrid correct": [
+  153,
+  0.0196,
+  0.0,
+  0.0458
+ ],
+ "adaptive vs hybrid fact": [
+  141,
+  0.0085,
+  0.0,
+  0.0199
+ ],
+ "adaptive vs rerank complete": [
+  141,
+  0.0213,
+  0.0,
+  0.0496
+ ],
+ "adaptive vs rerank correct": [
+  153,
+  0.0131,
+  -0.0131,
+  0.0392
+ ],
+ "adaptive vs rerank fact": [
+  141,
+  0.0085,
+  0.0,
+  0.017
+ ],
+ "rerank vs hybrid complete": [
+  141,
+  0.0,
+  -0.0213,
+  0.0213
+ ],
+ "rerank vs hybrid correct": [
+  153,
+  0.0065,
+  0.0,
+  0.0196
+ ],
+ "rerank vs hybrid fact": [
+  141,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "adaptive6 vs adaptive complete": [
+  141,
+  0.0071,
+  0.0,
+  0.0213
+ ],
+ "adaptive6 vs adaptive correct": [
+  153,
+  0.0,
+  -0.0196,
+  0.0196
+ ],
+ "adaptive6 vs adaptive fact": [
+  141,
+  0.0028,
+  0.0,
+  0.0085
+ ],
+ "hybrid6 vs hybrid complete": [
+  141,
+  0.0355,
+  0.0071,
+  0.0638
+ ],
+ "hybrid6 vs hybrid correct": [
+  153,
+  0.0196,
+  -0.0065,
+  0.0458
+ ],
+ "hybrid6 vs hybrid fact": [
+  141,
+  0.0113,
+  0.0028,
+  0.0227
+ ],
+ "adaptive vs no_context complete": [
+  8,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "adaptive vs no_context correct": [
+  8,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "adaptive vs no_context fact": [
+  8,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

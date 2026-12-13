@@ -1,0 +1,7 @@
+# Manual review instructions
+
+Use heldout/review.csv and the docs object in heldout/freeze.json. The questions and source texts were assembled by an AI coding assistant. No independent human judgement has been recorded. The CSV hides method names and mixes order within each question. Do not consult raw.jsonl or the reference key until initial judgements are locked.
+
+For each row read the prior turn and question, then locate all necessary evidence in the source texts. Record a reference answer and any missing facts in notes. Mark correct only if the response addresses the entire question, including the comparison direction and qualifications. For absent evidence require an explicit refusal or request for clarification. Record partial answers separately in notes. Mark support only if every claim follows from the cited document, including units and dates. Check whether the numbered citation corresponds to the stated source using the row ID in raw.jsonl after scoring. Flag ambiguous wording, alternative valid sources and bad gold keys separately. Preserve the original key. Have two reviewers score independently if possible and adjudicate disagreements before comparing methods.
+
+CPython excerpts are from the installed Python 3.11 standard library under ../study/CPython-LICENSE.txt. Other texts are fictional. Inverse prompts quote a definition. Identical meanings can have multiple valid sources. This package supports manual review, not proof of semantic accuracy.

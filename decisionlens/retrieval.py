@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections import Counter
 from functools import lru_cache
 from pathlib import Path
-import math, re, threading
+import math, re, threading, os, hashlib, sqlite3
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -28,13 +28,22 @@ def encode(texts):
         return encoder().encode(texts,normalize_embeddings=True,show_progress_bar=False,batch_size=32)
 
 class Index:
-    def __init__(self,chunks,semantic=True):
+    def __init__(self,chunks,semantic=True,cache=None,persistent=False):
         self.chunks=chunks
         self.terms=[Counter(tokens(c['product']+' '+c['text'])) for c in chunks]
         self.length=np.array([sum(t.values()) for t in self.terms],dtype=float)
         self.avg=float(self.length.mean()) if len(self.length) else 1
         self.df=Counter(t for terms in self.terms for t in terms)
-        self.vectors=encode([c['product']+' '+c['text'] for c in chunks]) if semantic and chunks else None
+        self.vectors=None
+        self.queries={}
+        if semantic and chunks:
+            cache={} if cache is None else cache
+            new=[c for c in chunks if c['id'] not in cache]
+            if new:
+                texts=[c['product']+' '+c['text'] for c in new]
+                vectors=cached_vectors(texts) if persistent or os.getenv('DL_CACHE')=='1' else encode(texts)
+                cache.update(zip([c['id'] for c in new],vectors))
+            self.vectors=np.stack([cache[c['id']] for c in chunks])
 
     def keyword_scores(self,query):
         scores=np.zeros(len(self.chunks))
@@ -45,7 +54,7 @@ class Index:
             scores += idf*tf*2.5/(tf+1.5*(.25+.75*self.length/(self.avg or 1)))
         return scores
 
-    def search(self,query,k=3,method='hybrid'):
+    def search(self,query,k=3,method='hybrid',ids=None):
         if method not in ('semantic','keyword','hybrid'):
             raise ValueError('Unknown retrieval method.')
         if not self.chunks:
@@ -54,7 +63,10 @@ class Index:
         if method != 'keyword':
             if self.vectors is None:
                 raise RuntimeError('Semantic index is unavailable; explicitly select Keyword or prepare the local model.')
-            dense=self.vectors @ encode([query])[0]
+            if query not in self.queries:
+                if len(self.queries)>=32: self.queries.clear()
+                self.queries[query]=encode([query])[0]
+            dense=self.vectors @ self.queries[query]
         if method=='semantic':
             scores=dense
         elif method=='keyword':
@@ -65,5 +77,24 @@ class Index:
             for values in (dense,lex):
                 for rank,i in enumerate(np.argsort(-values,kind='stable')):
                     scores[i]+=1/(60+rank+1)
-        chosen=np.argsort(-scores,kind='stable')[:k]
+        chosen=[i for i in np.argsort(-scores,kind='stable') if ids is None or self.chunks[i]['doc_id'] in ids][:k]
         return [dict(self.chunks[i],retrieval_score=float(scores[i]),method=method) for i in chosen]
+
+
+def cached_vectors(texts):
+    path=ROOT/'.cache'
+    path.mkdir(exist_ok=True)
+    keys=[hashlib.sha256((MODEL_ID+'-v2'+t).encode()).hexdigest() for t in texts]
+    db=sqlite3.connect(path/'vectors.sqlite')
+    try:
+        with db:
+            db.execute('CREATE TABLE IF NOT EXISTS embeddings(key TEXT PRIMARY KEY,v BLOB)')
+            saved={k:np.frombuffer(v,dtype=np.float32) for k,v in db.execute('SELECT key,v FROM embeddings') if len(v)==1536}
+            missing={k:t for k,t in zip(keys,texts) if k not in saved}
+            if missing:
+                saved.update(zip(missing,encode(list(missing.values()))))
+                db.executemany('INSERT OR REPLACE INTO embeddings VALUES (?,?)',[(k,saved[k].tobytes()) for k in missing])
+                db.execute('DELETE FROM embeddings WHERE rowid NOT IN (SELECT rowid FROM embeddings ORDER BY rowid DESC LIMIT 10000)')
+            return [saved[k] for k in keys]
+    finally:
+        db.close()

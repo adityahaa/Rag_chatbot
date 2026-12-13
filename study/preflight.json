@@ -1,0 +1,85 @@
+{
+ "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "docs": {
+  "random.Random": [
+   "random.Random",
+   "Random number generator base class used by bound module functions. Used to instantiate instances of Random to get generators that don't share state. Class Random can also be subclassed if you want to use a different basic generator of your own devising: in that case, override the following methods: random(), seed(), getstate(), and setstate(). Optionally, implement a getrandbits() method so that randrange() can cover arbitrarily large ranges."
+  ],
+  "random.SystemRandom": [
+   "random.SystemRandom",
+   "Alternate random number generator using sources provided by the operating system (such as /dev/urandom on Unix or CryptGenRandom on Windows). Not available on all systems (see os.urandom() for details)."
+  ],
+  "random.choice": [
+   "random.choice",
+   "Choose a random element from a non-empty sequence."
+  ],
+  "random.choices": [
+   "random.choices",
+   "Return a k sized list of population elements chosen with replacement. If the relative weights or cumulative weights are not specified, the selections are made with equal probability."
+  ],
+  "random.expovariate": [
+   "random.expovariate",
+   "Exponential distribution. lambd is 1.0 divided by the desired mean. It should be nonzero. (The parameter would be called \"lambda\", but that is a reserved word in Python.) Returned values range from 0 to positive infinity if lambd is positive, and from negative infinity to 0 if lambd is negative."
+  ],
+  "random.gammavariate": [
+   "random.gammavariate",
+   "Gamma distribution. Not the gamma function! Conditions on the parameters are alpha > 0 and beta > 0. The probability distribution function is: x ** (alpha - 1) * math.exp(-x / beta) pdf(x) = -------------------------------------- math.gamma(alpha) * beta ** alpha"
+  ]
+ },
+ "cases": [
+  {
+   "q": "What does random.Random do?",
+   "gold": {
+    "random.Random": "Random number generator base class used by bound module functions"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Alternate random number generator using sources provided by the operating system (such as /dev/urandom on Unix or CryptGenRandom on Windows)?",
+   "gold": {
+    "random.SystemRandom": "Alternate random number generator using sources provided by the operating system (such as /dev/urandom on Unix or CryptGenRandom on Windows)"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does random.choice do?",
+   "gold": {
+    "random.choice": "Choose a random element from a non-empty sequence"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return a k sized list of population elements chosen with replacement?",
+   "gold": {
+    "random.choices": "Return a k sized list of population elements chosen with replacement"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does random.expovariate do?",
+   "gold": {
+    "random.expovariate": "Exponential distribution"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Gamma distribution?",
+   "gold": {
+    "random.gammavariate": "Gamma distribution"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  }
+ ]
+}

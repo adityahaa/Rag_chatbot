@@ -1,0 +1,63 @@
+{
+ "docs": {
+  "Lime": "Depth: 12 m\nClosure: Friday",
+  "Ash": "Depth: 8 m\nClosure: Monday",
+  "Atlas": "Compass - Indicates magnetic north.",
+  "textwrap@dedent": "dedent - Remove any common leading whitespace from every line in `text`.",
+  "textwrap@fill": "fill - Fill a single paragraph of text, returning a new string.",
+  "textwrap@shorten": "shorten - Collapse and truncate the given text to fit in the given width."
+ },
+ "cases": [
+  [
+   "Compare Lime and Ash depth",
+   "Lime=12 m;Ash=8 m"
+  ],
+  [
+   "What is the Lime closure?",
+   "Lime=Friday"
+  ],
+  [
+   "Lime depth waiver?",
+   ""
+  ],
+  [
+   "What does Atlas compass do?",
+   "Atlas=magnetic north"
+  ],
+  [
+   "What is the Ash colour?",
+   ""
+  ],
+  [
+   "Which function indicates magnetic north?",
+   "Atlas=Compass"
+  ],
+  [
+   "Which closure suits my schedule?",
+   ""
+  ],
+  [
+   "What about closure?",
+   "Ash=Monday",
+   "Ash depth"
+  ],
+  [
+   "What does textwrap.dedent do?",
+   "textwrap@dedent=Remove any common leading whitespace from every line in `text`"
+  ],
+  [
+   "Which function Fill a single paragraph of text, returning a new string?",
+   "textwrap@fill=fill"
+  ],
+  [
+   "What does textwrap.shorten do?",
+   "textwrap@shorten=Collapse and truncate the given text to fit in the given width"
+  ]
+ ],
+ "hashes": {
+  "run.py": "9b7f33416638daf1e26caa45d8958d007062061e761aa9d82995621176de283f",
+  "baseline.py": "4ccb2a8a3fd5da0755c5ca248e1bcc3e48a4edb50187751214d5a5e2b400df1b",
+  "qa.py": "cfc91798618edddffdfbb3a75939bf9c0278ca20c308d16b232692c4d6504b29",
+  "retrieval.py": "415734b18b9a11c597552dc8ef30297248b940a561d75cda6879d5de23b588d3"
+ }
+}

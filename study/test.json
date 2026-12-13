@@ -1,0 +1,2020 @@
+{
+ "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+ "docs": {
+  "math.acos": [
+   "math",
+   "acos - Return the arc cosine (measured in radians) of x. The result is between 0 and pi."
+  ],
+  "math.acosh": [
+   "math",
+   "acosh - Return the inverse hyperbolic cosine of x."
+  ],
+  "math.asin": [
+   "math",
+   "asin - Return the arc sine (measured in radians) of x. The result is between -pi/2 and pi/2."
+  ],
+  "math.asinh": [
+   "math",
+   "asinh - Return the inverse hyperbolic sine of x."
+  ],
+  "math.atan": [
+   "math",
+   "atan - Return the arc tangent (measured in radians) of x. The result is between -pi/2 and pi/2."
+  ],
+  "math.atan2": [
+   "math",
+   "atan2 - Return the arc tangent (measured in radians) of y/x. Unlike atan(y/x), the signs of both x and y are considered."
+  ],
+  "math.atanh": [
+   "math",
+   "atanh - Return the inverse hyperbolic tangent of x."
+  ],
+  "math.cbrt": [
+   "math",
+   "cbrt - Return the cube root of x."
+  ],
+  "math.ceil": [
+   "math",
+   "ceil - Return the ceiling of x as an Integral. This is the smallest integer >= x."
+  ],
+  "math.comb": [
+   "math",
+   "comb - Number of ways to choose k items from n items without repetition and without order. Evaluates to n! / (k! * (n - k)!) when k <= n and evaluates to zero when k > n. Also called the binomial coefficient because it is equivalent to the coefficient of k-th term in polynomial expansion of the expression (1 + x)**n. Raises TypeError if either of the arguments are not integers. Raises ValueError if either of the arguments are negative."
+  ],
+  "math.copysign": [
+   "math",
+   "copysign - Return a float with the magnitude (absolute value) of x but the sign of y. On platforms that support signed zeros, copysign(1.0, -0.0) returns -1.0."
+  ],
+  "math.cos": [
+   "math",
+   "cos - Return the cosine of x (measured in radians)."
+  ],
+  "math.cosh": [
+   "math",
+   "cosh - Return the hyperbolic cosine of x."
+  ],
+  "math.degrees": [
+   "math",
+   "degrees - Convert angle x from radians to degrees."
+  ],
+  "math.dist": [
+   "math",
+   "dist - Return the Euclidean distance between two points p and q. The points should be specified as sequences (or iterables) of coordinates. Both inputs must have the same dimension. Roughly equivalent to: sqrt(sum((px - qx) ** 2.0 for px, qx in zip(p, q)))"
+  ],
+  "math.erf": [
+   "math",
+   "erf - Error function at x."
+  ],
+  "math.erfc": [
+   "math",
+   "erfc - Complementary error function at x."
+  ],
+  "math.exp": [
+   "math",
+   "exp - Return e raised to the power of x."
+  ],
+  "math.exp2": [
+   "math",
+   "exp2 - Return 2 raised to the power of x."
+  ],
+  "math.fabs": [
+   "math",
+   "fabs - Return the absolute value of the float x."
+  ],
+  "math.floor": [
+   "math",
+   "floor - Return the floor of x as an Integral. This is the largest integer <= x."
+  ],
+  "math.fmod": [
+   "math",
+   "fmod - Return fmod(x, y), according to platform C. x % y may differ."
+  ],
+  "math.frexp": [
+   "math",
+   "frexp - Return the mantissa and exponent of x, as pair (m, e). m is a float and e is an int, such that x = m * 2.**e. If x is 0, m and e are both 0. Else 0.5 <= abs(m) < 1.0."
+  ],
+  "math.fsum": [
+   "math",
+   "fsum - Return an accurate floating point sum of values in the iterable seq. Assumes IEEE-754 floating point arithmetic."
+  ],
+  "math.gamma": [
+   "math",
+   "gamma - Gamma function at x."
+  ],
+  "math.gcd": [
+   "math",
+   "gcd - Greatest Common Divisor."
+  ],
+  "math.hypot": [
+   "math",
+   "hypot - hypot(*coordinates) -> value Multidimensional Euclidean distance from the origin to a point. Roughly equivalent to: sqrt(sum(x**2 for x in coordinates)) For a two dimensional point (x, y), gives the hypotenuse using the Pythagorean theorem: sqrt(x*x + y*y). For example, the hypotenuse of a 3/4/5 right triangle is: >>> hypot(3.0, 4.0) 5.0"
+  ],
+  "os.PathLike": [
+   "os",
+   "PathLike - Abstract base class for implementing the file system path protocol."
+  ],
+  "os.abort": [
+   "os",
+   "abort - Abort the interpreter immediately. This function 'dumps core' or otherwise fails in the hardest way possible on the hosting operating system. This function never returns."
+  ],
+  "os.access": [
+   "os",
+   "access - Use the real uid/gid to test for access to a path. path Path to be tested; can be string, bytes, or a path-like object. mode Operating-system mode bitfield. Can be F_OK to test existence, or the inclusive-OR of R_OK, W_OK, and X_OK. dir_fd If not None, it should be a file descriptor open to a directory, and path should be relative; path will then be relative to that directory. effective_ids If True, access will use the effective uid/gid instead of the real uid/gid. follow_symlinks If False, and the last element of the path is a symbolic link, access will examine the symbolic link itself instead of the file the link points to. dir_fd, effective_ids, and follow_symlinks may not be implemented on your platform. If they are unavailable, using them will raise a NotImplementedError. Note that mo"
+  ],
+  "os.add_dll_directory": [
+   "os",
+   "add_dll_directory - Add a path to the DLL search path. This search path is used when resolving dependencies for imported extension modules (the module itself is resolved through sys.path), and also by ctypes. Remove the directory by calling close() on the returned object or using it in a with statement."
+  ],
+  "os.chdir": [
+   "os",
+   "chdir - Change the current working directory to the specified path. path may always be specified as a string. On some platforms, path may also be specified as an open file descriptor. If this functionality is unavailable, using it raises an exception."
+  ],
+  "os.chmod": [
+   "os",
+   "chmod - Change the access permissions of a file. path Path to be modified. May always be specified as a str, bytes, or a path-like object. On some platforms, path may also be specified as an open file descriptor. If this functionality is unavailable, using it raises an exception. mode Operating-system mode bitfield. dir_fd If not None, it should be a file descriptor open to a directory, and path should be relative; path will then be relative to that directory. follow_symlinks If False, and the last element of the path is a symbolic link, chmod will modify the symbolic link itself instead of the file the link points to. It is an error to use dir_fd or follow_symlinks when specifying path as an open file descriptor. dir_fd and follow_symlinks may not be implemented on your platform. If they are unav"
+  ],
+  "os.close": [
+   "os",
+   "close - Close a file descriptor."
+  ],
+  "os.closerange": [
+   "os",
+   "closerange - Closes all file descriptors in [fd_low, fd_high), ignoring errors."
+  ],
+  "os.cpu_count": [
+   "os",
+   "cpu_count - Return the number of CPUs in the system; return None if indeterminable. This number is not equivalent to the number of CPUs the current process can use. The number of usable CPUs can be obtained with ``len(os.sched_getaffinity(0))``"
+  ],
+  "os.device_encoding": [
+   "os",
+   "device_encoding - Return a string describing the encoding of a terminal's file descriptor. The file descriptor must be attached to a terminal. If the device is not a terminal, return None."
+  ],
+  "os.dup": [
+   "os",
+   "dup - Return a duplicate of a file descriptor."
+  ],
+  "os.dup2": [
+   "os",
+   "dup2 - Duplicate file descriptor."
+  ],
+  "os.execl": [
+   "os",
+   "execl - execl(file, *args) Execute the executable file with argument list args, replacing the current process."
+  ],
+  "os.execle": [
+   "os",
+   "execle - execle(file, *args, env) Execute the executable file with argument list args and environment env, replacing the current process."
+  ],
+  "os.execlp": [
+   "os",
+   "execlp - execlp(file, *args) Execute the executable file (which is searched for along $PATH) with argument list args, replacing the current process."
+  ],
+  "os.execlpe": [
+   "os",
+   "execlpe - execlpe(file, *args, env) Execute the executable file (which is searched for along $PATH) with argument list args and environment env, replacing the current process."
+  ],
+  "os.execv": [
+   "os",
+   "execv - Execute an executable path with arguments, replacing current process. path Path of executable file. argv Tuple or list of strings."
+  ],
+  "os.execvp": [
+   "os",
+   "execvp - execvp(file, args) Execute the executable file (which is searched for along $PATH) with argument list args, replacing the current process. args may be a list or tuple of strings."
+  ],
+  "os.execvpe": [
+   "os",
+   "execvpe - execvpe(file, args, env) Execute the executable file (which is searched for along $PATH) with argument list args and environment env, replacing the current process. args may be a list or tuple of strings."
+  ],
+  "os.fsdecode": [
+   "os",
+   "fsdecode - Decode filename (an os.PathLike, bytes, or str) from the filesystem encoding with 'surrogateescape' error handler, return str unchanged. On Windows, use 'strict' error handler if the file system encoding is 'mbcs' (which is the default encoding)."
+  ],
+  "os.fsencode": [
+   "os",
+   "fsencode - Encode filename (an os.PathLike, bytes, or str) to the filesystem encoding with 'surrogateescape' error handler, return bytes unchanged. On Windows, use 'strict' error handler if the file system encoding is 'mbcs' (which is the default encoding)."
+  ],
+  "os.fspath": [
+   "os",
+   "fspath - Return the file system path representation of the object. If the object is str or bytes, then allow it to pass through as-is. If the object defines __fspath__(), then return the result of that method. All other types raise a TypeError."
+  ],
+  "os.fstat": [
+   "os",
+   "fstat - Perform a stat system call on the given file descriptor. Like stat(), but for an open file descriptor. Equivalent to os.stat(fd)."
+  ],
+  "os.fsync": [
+   "os",
+   "fsync - Force write of fd to disk."
+  ],
+  "os.ftruncate": [
+   "os",
+   "ftruncate - Truncate a file, specified by file descriptor, to a specific length."
+  ],
+  "os.get_exec_path": [
+   "os",
+   "get_exec_path - Returns the sequence of directories that will be searched for the named executable (similar to a shell) when launching a process. *env* must be an environment variable dict or None. If *env* is None, os.environ will be used."
+  ],
+  "itertools.accumulate": [
+   "itertools",
+   "accumulate - Return series of accumulated sums (or other binary function results)."
+  ],
+  "itertools.combinations": [
+   "itertools",
+   "combinations - Return successive r-length combinations of elements in the iterable. combinations(range(4), 3) --> (0,1,2), (0,1,3), (0,2,3), (1,2,3)"
+  ],
+  "itertools.combinations_with_replacement": [
+   "itertools",
+   "combinations_with_replacement - Return successive r-length combinations of elements in the iterable allowing individual elements to have successive repeats. combinations_with_replacement('ABC', 2) --> ('A','A'), ('A','B'), ('A','C'), ('B','B'), ('B','C'), ('C','C')"
+  ],
+  "itertools.compress": [
+   "itertools",
+   "compress - Return data elements corresponding to true selector elements. Forms a shorter iterator from selected data elements using the selectors to choose the data elements."
+  ],
+  "itertools.count": [
+   "itertools",
+   "count - Return a count object whose .__next__() method returns consecutive values. Equivalent to: def count(firstval=0, step=1): x = firstval while 1: yield x x += step"
+  ],
+  "itertools.cycle": [
+   "itertools",
+   "cycle - Return elements from the iterable until it is exhausted. Then repeat the sequence indefinitely."
+  ],
+  "itertools.dropwhile": [
+   "itertools",
+   "dropwhile - Drop items from the iterable while predicate(item) is true. Afterwards, return every element until the iterable is exhausted."
+  ],
+  "itertools.filterfalse": [
+   "itertools",
+   "filterfalse - Return those items of iterable for which function(item) is false. If function is None, return the items that are false."
+  ],
+  "itertools.groupby": [
+   "itertools",
+   "groupby - make an iterator that returns consecutive keys and groups from the iterable iterable Elements to divide into groups according to the key function. key A function for computing the group category for each element. If the key function is not specified or is None, the element itself is used for grouping."
+  ],
+  "itertools.islice": [
+   "itertools",
+   "islice - islice(iterable, stop) --> islice object islice(iterable, start, stop[, step]) --> islice object Return an iterator whose next() method returns selected values from an iterable. If start is specified, will skip all preceding elements; otherwise, start defaults to zero. Step defaults to one. If specified as another value, step determines how many values are skipped between successive calls. Works like a slice() on a list but returns an iterator."
+  ],
+  "itertools.pairwise": [
+   "itertools",
+   "pairwise - Return an iterator of overlapping pairs taken from the input iterator. s -> (s0,s1), (s1,s2), (s2, s3), ..."
+  ],
+  "itertools.permutations": [
+   "itertools",
+   "permutations - Return successive r-length permutations of elements in the iterable. permutations(range(3), 2) --> (0,1), (0,2), (1,0), (1,2), (2,0), (2,1)"
+  ],
+  "itertools.product": [
+   "itertools",
+   "product - product(*iterables, repeat=1) --> product object Cartesian product of input iterables. Equivalent to nested for-loops. For example, product(A, B) returns the same as: ((x,y) for x in A for y in B). The leftmost iterators are in the outermost for-loop, so the output tuples cycle in a manner similar to an odometer (with the rightmost element changing on every iteration). To compute the product of an iterable with itself, specify the number of repetitions with the optional repeat keyword argument. For example, product(A, repeat=4) means the same as product(A, A, A, A). product('ab', range(3)) --> ('a',0) ('a',1) ('a',2) ('b',0) ('b',1) ('b',2) product((0,1), (0,1), (0,1)) --> (0,0,0) (0,0,1) (0,1,0) (0,1,1) (1,0,0) ..."
+  ],
+  "time.asctime": [
+   "time",
+   "asctime - asctime([tuple]) -> string Convert a time tuple to a string, e.g. 'Sat Jun 06 16:26:11 1998'. When the time tuple is not present, current time as returned by localtime() is used."
+  ],
+  "time.ctime": [
+   "time",
+   "ctime - ctime(seconds) -> string Convert a time in seconds since the Epoch to a string in local time. This is equivalent to asctime(localtime(seconds)). When the time tuple is not present, current time as returned by localtime() is used."
+  ],
+  "time.get_clock_info": [
+   "time",
+   "get_clock_info - get_clock_info(name: str) -> dict Get information of the specified clock."
+  ],
+  "time.gmtime": [
+   "time",
+   "gmtime - gmtime([seconds]) -> (tm_year, tm_mon, tm_mday, tm_hour, tm_min, tm_sec, tm_wday, tm_yday, tm_isdst) Convert seconds since the Epoch to a time tuple expressing UTC (a.k.a. GMT). When 'seconds' is not passed in, convert the current time instead. If the platform supports the tm_gmtoff and tm_zone, they are available as attributes only."
+  ],
+  "time.localtime": [
+   "time",
+   "localtime - localtime([seconds]) -> (tm_year,tm_mon,tm_mday,tm_hour,tm_min, tm_sec,tm_wday,tm_yday,tm_isdst) Convert seconds since the Epoch to a time tuple expressing local time. When 'seconds' is not passed in, convert the current time instead."
+  ],
+  "time.mktime": [
+   "time",
+   "mktime - mktime(tuple) -> floating point number Convert a time tuple in local time to seconds since the Epoch. Note that mktime(gmtime(0)) will not generally return zero for most time zones; instead the returned value will either be equal to that of the timezone or altzone attributes on the time module."
+  ],
+  "time.monotonic": [
+   "time",
+   "monotonic - monotonic() -> float Monotonic clock, cannot go backward."
+  ],
+  "time.monotonic_ns": [
+   "time",
+   "monotonic_ns - monotonic_ns() -> int Monotonic clock, cannot go backward, as nanoseconds."
+  ],
+  "time.perf_counter": [
+   "time",
+   "perf_counter - perf_counter() -> float Performance counter for benchmarking."
+  ],
+  "time.perf_counter_ns": [
+   "time",
+   "perf_counter_ns - perf_counter_ns() -> int Performance counter for benchmarking as nanoseconds."
+  ],
+  "time.process_time": [
+   "time",
+   "process_time - process_time() -> float Process time for profiling: sum of the kernel and user-space CPU time."
+  ],
+  "time.process_time_ns": [
+   "time",
+   "process_time_ns - process_time() -> int Process time for profiling as nanoseconds: sum of the kernel and user-space CPU time."
+  ],
+  "re.Match": [
+   "re",
+   "Match - The result of re.match() and re.search(). Match objects always have a boolean value of True."
+  ],
+  "re.Pattern": [
+   "re",
+   "Pattern - Compiled regular expression object."
+  ],
+  "re.compile": [
+   "re",
+   "compile - Compile a regular expression pattern, returning a Pattern object."
+  ],
+  "re.error": [
+   "re",
+   "error - Exception raised for invalid regular expressions. Attributes: msg: The unformatted error message pattern: The regular expression pattern pos: The index in the pattern where compilation failed (may be None) lineno: The line corresponding to pos (may be None) colno: The column corresponding to pos (may be None)"
+  ],
+  "re.escape": [
+   "re",
+   "escape - Escape special characters in a string."
+  ],
+  "re.findall": [
+   "re",
+   "findall - Return a list of all non-overlapping matches in the string. If one or more capturing groups are present in the pattern, return a list of groups; this will be a list of tuples if the pattern has more than one group. Empty matches are included in the result."
+  ],
+  "re.finditer": [
+   "re",
+   "finditer - Return an iterator over all non-overlapping matches in the string. For each match, the iterator returns a Match object. Empty matches are included in the result."
+  ],
+  "re.fullmatch": [
+   "re",
+   "fullmatch - Try to apply the pattern to all of the string, returning a Match object, or None if no match was found."
+  ],
+  "re.match": [
+   "re",
+   "match - Try to apply the pattern at the start of the string, returning a Match object, or None if no match was found."
+  ],
+  "re.purge": [
+   "re",
+   "purge - Clear the regular expression caches"
+  ],
+  "re.search": [
+   "re",
+   "search - Scan through string looking for a match to the pattern, returning a Match object, or None if no match was found."
+  ],
+  "re.split": [
+   "re",
+   "split - Split the source string by the occurrences of the pattern, returning a list containing the resulting substrings. If capturing parentheses are used in pattern, then the text of all groups in the pattern are also returned as part of the resulting list. If maxsplit is nonzero, at most maxsplit splits occur, and the remainder of the string is returned as the final element of the list."
+  ],
+  "shutil.ExecError": [
+   "shutil",
+   "ExecError - Raised when a command could not be executed"
+  ],
+  "shutil.ReadError": [
+   "shutil",
+   "ReadError - Raised when an archive cannot be read"
+  ],
+  "shutil.RegistryError": [
+   "shutil",
+   "RegistryError - Raised when a registry operation with the archiving and unpacking registries fails"
+  ],
+  "shutil.SameFileError": [
+   "shutil",
+   "SameFileError - Raised when source and destination are the same file."
+  ],
+  "shutil.SpecialFileError": [
+   "shutil",
+   "SpecialFileError - Raised when trying to do a kind of operation (e.g. copying) which is not supported on a special file (e.g. a named pipe)"
+  ],
+  "shutil.chown": [
+   "shutil",
+   "chown - Change owner user and group of the given path. user and group can be the uid/gid or the user/group names, and in that case, they are converted to their respective uid/gid."
+  ],
+  "shutil.copy": [
+   "shutil",
+   "copy - Copy data and mode bits (\"cp src dst\"). Return the file's destination. The destination may be a directory. If follow_symlinks is false, symlinks won't be followed. This resembles GNU's \"cp -P src dst\". If source and destination are the same file, a SameFileError will be raised."
+  ],
+  "shutil.copy2": [
+   "shutil",
+   "copy2 - Copy data and metadata. Return the file's destination. Metadata is copied with copystat(). Please see the copystat function for more information. The destination may be a directory. If follow_symlinks is false, symlinks won't be followed. This resembles GNU's \"cp -P src dst\"."
+  ],
+  "shutil.copyfile": [
+   "shutil",
+   "copyfile - Copy data from src to dst in the most efficient way possible. If follow_symlinks is not set and src is a symbolic link, a new symlink will be created instead of copying the file it points to."
+  ],
+  "shutil.copyfileobj": [
+   "shutil",
+   "copyfileobj - copy data from file-like object fsrc to file-like object fdst"
+  ],
+  "shutil.copymode": [
+   "shutil",
+   "copymode - Copy mode bits from src to dst. If follow_symlinks is not set, symlinks aren't followed if and only if both `src` and `dst` are symlinks. If `lchmod` isn't available (e.g. Linux) this method does nothing."
+  ],
+  "shutil.copystat": [
+   "shutil",
+   "copystat - Copy file metadata Copy the permission bits, last access time, last modification time, and flags from `src` to `dst`. On Linux, copystat() also copies the \"extended attributes\" where possible. The file contents, owner, and group are unaffected. `src` and `dst` are path-like objects or path names given as strings. If the optional flag `follow_symlinks` is not set, symlinks aren't followed if and only if both `src` and `dst` are symlinks."
+  ],
+  "shutil.copytree": [
+   "shutil",
+   "copytree - Recursively copy a directory tree and return the destination directory. If exception(s) occur, an Error is raised with a list of reasons. If the optional symlinks flag is true, symbolic links in the source tree result in symbolic links in the destination tree; if it is false, the contents of the files pointed to by symbolic links are copied. If the file pointed by the symlink doesn't exist, an exception will be added in the list of errors raised in an Error exception at the end of the copy process. You can set the optional ignore_dangling_symlinks flag to true if you want to silence this exception. Notice that this has no effect on platforms that don't support os.symlink. The optional ignore argument is a callable. If given, it is called with the `src` parameter, which is the directory bei"
+  ],
+  "shutil.disk_usage": [
+   "shutil",
+   "disk_usage - Return disk usage statistics about the given path. Returned values is a named tuple with attributes 'total', 'used' and 'free', which are the amount of total, used and free space, in bytes."
+  ],
+  "shutil.get_archive_formats": [
+   "shutil",
+   "get_archive_formats - Returns a list of supported formats for archiving and unarchiving. Each element of the returned sequence is a tuple (name, description)"
+  ],
+  "calendar.Calendar": [
+   "calendar",
+   "Calendar - Base calendar class. This class doesn't do any formatting. It simply provides data to subclasses."
+  ],
+  "calendar.HTMLCalendar": [
+   "calendar",
+   "HTMLCalendar - This calendar returns complete HTML pages."
+  ],
+  "calendar.LocaleHTMLCalendar": [
+   "calendar",
+   "LocaleHTMLCalendar - This class can be passed a locale name in the constructor and will return month and weekday names in the specified locale."
+  ],
+  "calendar.TextCalendar": [
+   "calendar",
+   "TextCalendar - Subclass of Calendar that outputs a calendar as a simple plain text similar to the UNIX program cal."
+  ],
+  "calendar.calendar": [
+   "calendar",
+   "calendar - Returns a year's calendar as a multi-line string."
+  ],
+  "calendar.format": [
+   "calendar",
+   "format - Prints multi-column formatting for year calendars"
+  ],
+  "calendar.formatstring": [
+   "calendar",
+   "formatstring - Returns a string formatted from n strings, centered within n columns."
+  ],
+  "calendar.isleap": [
+   "calendar",
+   "isleap - Return True for leap years, False for non-leap years."
+  ],
+  "calendar.leapdays": [
+   "calendar",
+   "leapdays - Return number of leap years in range [y1, y2). Assume y1 <= y2."
+  ],
+  "calendar.month": [
+   "calendar",
+   "month - Return a month's calendar string (multi-line)."
+  ],
+  "Relay0": [
+   "Relay",
+   "Retries: 5"
+  ],
+  "Relay0b": [
+   "Relay",
+   "Retries: 3"
+  ],
+  "Relay1": [
+   "Relay",
+   "Timeout: 20 seconds"
+  ],
+  "Relay2": [
+   "Relay",
+   "Encryption: AES"
+  ],
+  "Relay3": [
+   "Relay",
+   "Queue: FIFO"
+  ],
+  "Relay4": [
+   "Relay",
+   "Protocol: HTTPS"
+  ],
+  "Relay5": [
+   "Relay",
+   "Region: Dublin"
+  ],
+  "Relay6": [
+   "Relay",
+   "Retention: 7 days"
+  ],
+  "Relay7": [
+   "Relay",
+   "Throughput: 30 Mbps"
+  ],
+  "Relay8": [
+   "Relay",
+   "Owner: Ops"
+  ],
+  "Relay9": [
+   "Relay",
+   "Window: Sunday"
+  ],
+  "Depot0": [
+   "Depot",
+   "Capacity: 80 pallets"
+  ],
+  "Depot0b": [
+   "Depot",
+   "Capacity: 60 pallets"
+  ],
+  "Depot1": [
+   "Depot",
+   "Inspection: weekly"
+  ],
+  "Depot2": [
+   "Depot",
+   "Lead time: 4 days"
+  ],
+  "Depot3": [
+   "Depot",
+   "Temperature: 12 C"
+  ],
+  "Depot4": [
+   "Depot",
+   "Insurance: included"
+  ],
+  "Depot5": [
+   "Depot",
+   "Packaging: cartons"
+  ],
+  "Depot6": [
+   "Depot",
+   "Carrier: Swift"
+  ],
+  "Depot7": [
+   "Depot",
+   "Cutoff: noon"
+  ],
+  "Depot8": [
+   "Depot",
+   "Warranty: 90 days"
+  ],
+  "Depot9": [
+   "Depot",
+   "Returns: 14 days"
+  ],
+  "Campus0": [
+   "Campus",
+   "Attendance: 75 percent"
+  ],
+  "Campus0b": [
+   "Campus",
+   "Attendance: 80 percent"
+  ],
+  "Campus1": [
+   "Campus",
+   "Credits: 30"
+  ],
+  "Campus2": [
+   "Campus",
+   "Grading: pass fail"
+  ],
+  "Campus3": [
+   "Campus",
+   "Deadline: May 5"
+  ],
+  "Campus4": [
+   "Campus",
+   "Scholarship: merit"
+  ],
+  "Campus5": [
+   "Campus",
+   "Tuition: 500 EUR"
+  ],
+  "Campus6": [
+   "Campus",
+   "Eligibility: graduates"
+  ],
+  "Campus7": [
+   "Campus",
+   "Duration: 12 months"
+  ],
+  "Campus8": [
+   "Campus",
+   "Placement: optional"
+  ],
+  "Campus9": [
+   "Campus",
+   "Accommodation: shared"
+  ],
+  "Transit0": [
+   "Transit",
+   "Fare: 4 EUR"
+  ],
+  "Transit0b": [
+   "Transit",
+   "Fare: 6 EUR"
+  ],
+  "Transit1": [
+   "Transit",
+   "Frequency: 15 minutes"
+  ],
+  "Transit2": [
+   "Transit",
+   "Transfer: included"
+  ],
+  "Transit3": [
+   "Transit",
+   "Baggage: 2 bags"
+  ],
+  "Transit4": [
+   "Transit",
+   "Accessibility: ramp"
+  ],
+  "Transit5": [
+   "Transit",
+   "Departure: 08:00"
+  ],
+  "Transit6": [
+   "Transit",
+   "Refund: half"
+  ],
+  "Transit7": [
+   "Transit",
+   "Reservation: required"
+  ],
+  "Transit8": [
+   "Transit",
+   "Route: R4"
+  ],
+  "Transit9": [
+   "Transit",
+   "Distance: 25 km"
+  ]
+ },
+ "cases": [
+  {
+   "q": "What does math.acos do?",
+   "gold": {
+    "math.acos": "Return the arc cosine (measured in radians) of x"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return the inverse hyperbolic cosine of x?",
+   "gold": {
+    "math.acosh": "acosh -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.asin do?",
+   "gold": {
+    "math.asin": "Return the arc sine (measured in radians) of x"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return the inverse hyperbolic sine of x?",
+   "gold": {
+    "math.asinh": "asinh -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.atan do?",
+   "gold": {
+    "math.atan": "Return the arc tangent (measured in radians) of x"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return the arc tangent (measured in radians) of y/x?",
+   "gold": {
+    "math.atan2": "atan2 -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.atanh do?",
+   "gold": {
+    "math.atanh": "Return the inverse hyperbolic tangent of x"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return the cube root of x?",
+   "gold": {
+    "math.cbrt": "cbrt -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.ceil do?",
+   "gold": {
+    "math.ceil": "Return the ceiling of x as an Integral"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Number of ways to choose k items from n items without repetition and without order?",
+   "gold": {
+    "math.comb": "comb -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.copysign do?",
+   "gold": {
+    "math.copysign": "Return a float with the magnitude (absolute value) of x but the sign of y"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return the cosine of x (measured in radians)?",
+   "gold": {
+    "math.cos": "cos -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.cosh do?",
+   "gold": {
+    "math.cosh": "Return the hyperbolic cosine of x"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.degrees do?",
+   "gold": {
+    "math.degrees": "Convert angle x from radians to degrees"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.dist do?",
+   "gold": {
+    "math.dist": "Return the Euclidean distance between two points p and q"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Error function at x?",
+   "gold": {
+    "math.erf": "erf -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.erfc do?",
+   "gold": {
+    "math.erfc": "Complementary error function at x"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return e raised to the power of x?",
+   "gold": {
+    "math.exp": "exp -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.exp2 do?",
+   "gold": {
+    "math.exp2": "Return 2 raised to the power of x"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return the absolute value of the float x?",
+   "gold": {
+    "math.fabs": "fabs -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.floor do?",
+   "gold": {
+    "math.floor": "Return the floor of x as an Integral"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.fmod do?",
+   "gold": {
+    "math.fmod": "Return fmod(x, y), according to platform C"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.frexp do?",
+   "gold": {
+    "math.frexp": "Return the mantissa and exponent of x, as pair (m, e)"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return an accurate floating point sum of values in the iterable seq?",
+   "gold": {
+    "math.fsum": "fsum -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.gamma do?",
+   "gold": {
+    "math.gamma": "Gamma function at x"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Greatest Common Divisor?",
+   "gold": {
+    "math.gcd": "gcd -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does math.hypot do?",
+   "gold": {
+    "math.hypot": "hypot(*coordinates) -> value Multidimensional Euclidean distance from the origin to a point"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.PathLike do?",
+   "gold": {
+    "os.PathLike": "Abstract base class for implementing the file system path protocol"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.abort do?",
+   "gold": {
+    "os.abort": "Abort the interpreter immediately"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.access do?",
+   "gold": {
+    "os.access": "Use the real uid/gid to test for access to a path"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Add a path to the DLL search path?",
+   "gold": {
+    "os.add_dll_directory": "add_dll_directory -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.chdir do?",
+   "gold": {
+    "os.chdir": "Change the current working directory to the specified path"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Change the access permissions of a file?",
+   "gold": {
+    "os.chmod": "chmod -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.close do?",
+   "gold": {
+    "os.close": "Close a file descriptor"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Closes all file descriptors in [fd_low, fd_high), ignoring errors?",
+   "gold": {
+    "os.closerange": "closerange -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.cpu_count do?",
+   "gold": {
+    "os.cpu_count": "Return the number of CPUs in the system; return None if indeterminable"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return a string describing the encoding of a terminal's file descriptor?",
+   "gold": {
+    "os.device_encoding": "device_encoding -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.dup do?",
+   "gold": {
+    "os.dup": "Return a duplicate of a file descriptor"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Duplicate file descriptor?",
+   "gold": {
+    "os.dup2": "dup2 -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.execl do?",
+   "gold": {
+    "os.execl": "execl(file, *args) Execute the executable file with argument list args, replacing the current process"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.execle do?",
+   "gold": {
+    "os.execle": "execle(file, *args, env) Execute the executable file with argument list args and environment env, replacing the current process"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.execlp do?",
+   "gold": {
+    "os.execlp": "execlp(file, *args) Execute the executable file (which is searched for along $PATH) with argument list args, replacing the current process"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.execlpe do?",
+   "gold": {
+    "os.execlpe": "execlpe(file, *args, env) Execute the executable file (which is searched for along $PATH) with argument list args and environment env, replacing the current process"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.execv do?",
+   "gold": {
+    "os.execv": "Execute an executable path with arguments, replacing current process"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.execvp do?",
+   "gold": {
+    "os.execvp": "execvp(file, args) Execute the executable file (which is searched for along $PATH) with argument list args, replacing the current process"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.execvpe do?",
+   "gold": {
+    "os.execvpe": "execvpe(file, args, env) Execute the executable file (which is searched for along $PATH) with argument list args and environment env, replacing the current process"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Decode filename (an os.PathLike, bytes, or str) from the filesystem encoding with 'surrogateescape' error handler, return str unchanged?",
+   "gold": {
+    "os.fsdecode": "fsdecode -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.fsencode do?",
+   "gold": {
+    "os.fsencode": "Encode filename (an os.PathLike, bytes, or str) to the filesystem encoding with 'surrogateescape' error handler, return bytes unchanged"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return the file system path representation of the object?",
+   "gold": {
+    "os.fspath": "fspath -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.fstat do?",
+   "gold": {
+    "os.fstat": "Perform a stat system call on the given file descriptor"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Force write of fd to disk?",
+   "gold": {
+    "os.fsync": "fsync -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does os.ftruncate do?",
+   "gold": {
+    "os.ftruncate": "Truncate a file, specified by file descriptor, to a specific length"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Returns the sequence of directories that will be searched for the named executable (similar to a shell) when launching a process?",
+   "gold": {
+    "os.get_exec_path": "get_exec_path -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does itertools.accumulate do?",
+   "gold": {
+    "itertools.accumulate": "Return series of accumulated sums (or other binary function results)"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does itertools.combinations do?",
+   "gold": {
+    "itertools.combinations": "Return successive r-length combinations of elements in the iterable"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does itertools.combinations_with_replacement do?",
+   "gold": {
+    "itertools.combinations_with_replacement": "Return successive r-length combinations of elements in the iterable allowing individual elements to have successive repeats"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return data elements corresponding to true selector elements?",
+   "gold": {
+    "itertools.compress": "compress -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does itertools.count do?",
+   "gold": {
+    "itertools.count": "Return a count object whose .__next__() method returns consecutive values"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return elements from the iterable until it is exhausted?",
+   "gold": {
+    "itertools.cycle": "cycle -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does itertools.dropwhile do?",
+   "gold": {
+    "itertools.dropwhile": "Drop items from the iterable while predicate(item) is true"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return those items of iterable for which function(item) is false?",
+   "gold": {
+    "itertools.filterfalse": "filterfalse -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does itertools.groupby do?",
+   "gold": {
+    "itertools.groupby": "make an iterator that returns consecutive keys and groups from the iterable iterable Elements to divide into groups according to the key function"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does itertools.islice do?",
+   "gold": {
+    "itertools.islice": "islice(iterable, stop) --> islice object islice(iterable, start, stop[, step]) --> islice object Return an iterator whose next() method returns selected values from an iterable"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does itertools.pairwise do?",
+   "gold": {
+    "itertools.pairwise": "Return an iterator of overlapping pairs taken from the input iterator"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does itertools.permutations do?",
+   "gold": {
+    "itertools.permutations": "Return successive r-length permutations of elements in the iterable"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does itertools.product do?",
+   "gold": {
+    "itertools.product": "product(*iterables, repeat=1) --> product object Cartesian product of input iterables"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does time.asctime do?",
+   "gold": {
+    "time.asctime": "asctime([tuple]) -> string Convert a time tuple to a string, e.g"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does time.ctime do?",
+   "gold": {
+    "time.ctime": "ctime(seconds) -> string Convert a time in seconds since the Epoch to a string in local time"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does time.get_clock_info do?",
+   "gold": {
+    "time.get_clock_info": "get_clock_info(name: str) -> dict Get information of the specified clock"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does time.gmtime do?",
+   "gold": {
+    "time.gmtime": "gmtime([seconds]) -> (tm_year, tm_mon, tm_mday, tm_hour, tm_min, tm_sec, tm_wday, tm_yday, tm_isdst) Convert seconds since the Epoch to a time tuple expressing UTC (a.k.a"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does time.localtime do?",
+   "gold": {
+    "time.localtime": "localtime([seconds]) -> (tm_year,tm_mon,tm_mday,tm_hour,tm_min, tm_sec,tm_wday,tm_yday,tm_isdst) Convert seconds since the Epoch to a time tuple expressing local time"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does time.mktime do?",
+   "gold": {
+    "time.mktime": "mktime(tuple) -> floating point number Convert a time tuple in local time to seconds since the Epoch"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does time.monotonic do?",
+   "gold": {
+    "time.monotonic": "monotonic() -> float Monotonic clock, cannot go backward"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does time.monotonic_ns do?",
+   "gold": {
+    "time.monotonic_ns": "monotonic_ns() -> int Monotonic clock, cannot go backward, as nanoseconds"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does time.perf_counter do?",
+   "gold": {
+    "time.perf_counter": "perf_counter() -> float Performance counter for benchmarking"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does time.perf_counter_ns do?",
+   "gold": {
+    "time.perf_counter_ns": "perf_counter_ns() -> int Performance counter for benchmarking as nanoseconds"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does time.process_time do?",
+   "gold": {
+    "time.process_time": "process_time() -> float Process time for profiling: sum of the kernel and user-space CPU time"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? process_time() -> int Process time for profiling as nanoseconds: sum of the kernel and user-space CPU time?",
+   "gold": {
+    "time.process_time_ns": "process_time_ns -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does re.Match do?",
+   "gold": {
+    "re.Match": "The result of re.match() and re.search()"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Compiled regular expression object?",
+   "gold": {
+    "re.Pattern": "Pattern -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does re.compile do?",
+   "gold": {
+    "re.compile": "Compile a regular expression pattern, returning a Pattern object"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Exception raised for invalid regular expressions?",
+   "gold": {
+    "re.error": "error -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does re.escape do?",
+   "gold": {
+    "re.escape": "Escape special characters in a string"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return a list of all non-overlapping matches in the string?",
+   "gold": {
+    "re.findall": "findall -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does re.finditer do?",
+   "gold": {
+    "re.finditer": "Return an iterator over all non-overlapping matches in the string"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Try to apply the pattern to all of the string, returning a Match object, or None if no match was found?",
+   "gold": {
+    "re.fullmatch": "fullmatch -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Clear the regular expression caches?",
+   "gold": {
+    "re.purge": "purge -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does re.search do?",
+   "gold": {
+    "re.search": "Scan through string looking for a match to the pattern, returning a Match object, or None if no match was found"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does re.split do?",
+   "gold": {
+    "re.split": "Split the source string by the occurrences of the pattern, returning a list containing the resulting substrings"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does shutil.ExecError do?",
+   "gold": {
+    "shutil.ExecError": "Raised when a command could not be executed"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Raised when an archive cannot be read?",
+   "gold": {
+    "shutil.ReadError": "ReadError -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does shutil.RegistryError do?",
+   "gold": {
+    "shutil.RegistryError": "Raised when a registry operation with the archiving and unpacking registries fails"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Raised when source and destination are the same file?",
+   "gold": {
+    "shutil.SameFileError": "SameFileError -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does shutil.SpecialFileError do?",
+   "gold": {
+    "shutil.SpecialFileError": "Raised when trying to do a kind of operation (e.g"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Change owner user and group of the given path?",
+   "gold": {
+    "shutil.chown": "chown -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does shutil.copy do?",
+   "gold": {
+    "shutil.copy": "Copy data and mode bits (\"cp src dst\")"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Copy data and metadata?",
+   "gold": {
+    "shutil.copy2": "copy2 -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does shutil.copyfile do?",
+   "gold": {
+    "shutil.copyfile": "Copy data from src to dst in the most efficient way possible"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? copy data from file-like object fsrc to file-like object fdst?",
+   "gold": {
+    "shutil.copyfileobj": "copyfileobj -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does shutil.copymode do?",
+   "gold": {
+    "shutil.copymode": "Copy mode bits from src to dst"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Copy file metadata Copy the permission bits, last access time, last modification time, and flags from `src` to `dst`?",
+   "gold": {
+    "shutil.copystat": "copystat -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does shutil.copytree do?",
+   "gold": {
+    "shutil.copytree": "Recursively copy a directory tree and return the destination directory"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return disk usage statistics about the given path?",
+   "gold": {
+    "shutil.disk_usage": "disk_usage -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does shutil.get_archive_formats do?",
+   "gold": {
+    "shutil.get_archive_formats": "Returns a list of supported formats for archiving and unarchiving"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does calendar.Calendar do?",
+   "gold": {
+    "calendar.Calendar": "Base calendar class"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? This calendar returns complete HTML pages?",
+   "gold": {
+    "calendar.HTMLCalendar": "HTMLCalendar -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does calendar.LocaleHTMLCalendar do?",
+   "gold": {
+    "calendar.LocaleHTMLCalendar": "This class can be passed a locale name in the constructor and will return month and weekday names in the specified locale"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Subclass of Calendar that outputs a calendar as a simple plain text similar to the UNIX program cal?",
+   "gold": {
+    "calendar.TextCalendar": "TextCalendar -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Prints multi-column formatting for year calendars?",
+   "gold": {
+    "calendar.format": "format -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does calendar.formatstring do?",
+   "gold": {
+    "calendar.formatstring": "Returns a string formatted from n strings, centered within n columns"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which library callable documents this behavior? Return True for leap years, False for non-leap years?",
+   "gold": {
+    "calendar.isleap": "isleap -"
+   },
+   "kind": "inverse",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does calendar.leapdays do?",
+   "gold": {
+    "calendar.leapdays": "Return number of leap years in range [y1, y2)"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What does calendar.month do?",
+   "gold": {
+    "calendar.month": "Return a month's calendar string (multi-line)"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Compare Relay Retries across versions",
+   "gold": {
+    "Relay0": "5",
+    "Relay0b": "3"
+   },
+   "kind": "conflict",
+   "prior": "",
+   "conflict": true
+  },
+  {
+   "q": "What about Timeout?",
+   "gold": {
+    "Relay1": "20 seconds"
+   },
+   "kind": "follow",
+   "prior": "What is Relay Retries?",
+   "conflict": false
+  },
+  {
+   "q": "What about Encryption?",
+   "gold": {
+    "Relay2": "AES"
+   },
+   "kind": "follow",
+   "prior": "What is Relay Retries?",
+   "conflict": false
+  },
+  {
+   "q": "Compare Relay Queue and Protocol",
+   "gold": {
+    "Relay3": "FIFO",
+    "Relay4": "HTTPS"
+   },
+   "kind": "multi",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Relay Protocol appeal procedure?",
+   "gold": {},
+   "kind": "unanswerable",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which Relay Region applies to my particular situation?",
+   "gold": {},
+   "kind": "ambiguous",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Relay carbon footprint?",
+   "gold": {},
+   "kind": "unanswerable",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Compare Relay Timeout, Encryption, Queue, Protocol, Region",
+   "gold": {
+    "Relay1": "20 seconds",
+    "Relay2": "AES",
+    "Relay3": "FIFO",
+    "Relay4": "HTTPS",
+    "Relay5": "Dublin"
+   },
+   "kind": "comparison",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Relay Owner?",
+   "gold": {
+    "Relay8": "Ops"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Relay Window?",
+   "gold": {
+    "Relay9": "Sunday"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Compare Depot Capacity across versions",
+   "gold": {
+    "Depot0": "80 pallets",
+    "Depot0b": "60 pallets"
+   },
+   "kind": "conflict",
+   "prior": "",
+   "conflict": true
+  },
+  {
+   "q": "What about Inspection?",
+   "gold": {
+    "Depot1": "weekly"
+   },
+   "kind": "follow",
+   "prior": "What is Depot Capacity?",
+   "conflict": false
+  },
+  {
+   "q": "What about Lead time?",
+   "gold": {
+    "Depot2": "4 days"
+   },
+   "kind": "follow",
+   "prior": "What is Depot Capacity?",
+   "conflict": false
+  },
+  {
+   "q": "Compare Depot Temperature and Insurance",
+   "gold": {
+    "Depot3": "12 C",
+    "Depot4": "included"
+   },
+   "kind": "multi",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Depot Insurance appeal procedure?",
+   "gold": {},
+   "kind": "unanswerable",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which Depot Packaging applies to my particular situation?",
+   "gold": {},
+   "kind": "ambiguous",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Depot carbon footprint?",
+   "gold": {},
+   "kind": "unanswerable",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Compare Depot Inspection, Lead time, Temperature, Insurance, Packaging",
+   "gold": {
+    "Depot1": "weekly",
+    "Depot2": "4 days",
+    "Depot3": "12 C",
+    "Depot4": "included",
+    "Depot5": "cartons"
+   },
+   "kind": "comparison",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Depot Warranty?",
+   "gold": {
+    "Depot8": "90 days"
+   },
+   "kind": "numeric",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Depot Returns?",
+   "gold": {
+    "Depot9": "14 days"
+   },
+   "kind": "numeric",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Compare Campus Attendance across versions",
+   "gold": {
+    "Campus0": "75 percent",
+    "Campus0b": "80 percent"
+   },
+   "kind": "conflict",
+   "prior": "",
+   "conflict": true
+  },
+  {
+   "q": "What about Credits?",
+   "gold": {
+    "Campus1": "30"
+   },
+   "kind": "follow",
+   "prior": "What is Campus Attendance?",
+   "conflict": false
+  },
+  {
+   "q": "What about Grading?",
+   "gold": {
+    "Campus2": "pass fail"
+   },
+   "kind": "follow",
+   "prior": "What is Campus Attendance?",
+   "conflict": false
+  },
+  {
+   "q": "Compare Campus Deadline and Scholarship",
+   "gold": {
+    "Campus3": "May 5",
+    "Campus4": "merit"
+   },
+   "kind": "multi",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Campus Scholarship appeal procedure?",
+   "gold": {},
+   "kind": "unanswerable",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which Campus Tuition applies to my particular situation?",
+   "gold": {},
+   "kind": "ambiguous",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Campus carbon footprint?",
+   "gold": {},
+   "kind": "unanswerable",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Compare Campus Credits, Grading, Deadline, Scholarship, Tuition",
+   "gold": {
+    "Campus1": "30",
+    "Campus2": "pass fail",
+    "Campus3": "May 5",
+    "Campus4": "merit",
+    "Campus5": "500 EUR"
+   },
+   "kind": "comparison",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Campus Placement?",
+   "gold": {
+    "Campus8": "optional"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Campus Accommodation?",
+   "gold": {
+    "Campus9": "shared"
+   },
+   "kind": "factual",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Compare Transit Fare across versions",
+   "gold": {
+    "Transit0": "4 EUR",
+    "Transit0b": "6 EUR"
+   },
+   "kind": "conflict",
+   "prior": "",
+   "conflict": true
+  },
+  {
+   "q": "What about Frequency?",
+   "gold": {
+    "Transit1": "15 minutes"
+   },
+   "kind": "follow",
+   "prior": "What is Transit Fare?",
+   "conflict": false
+  },
+  {
+   "q": "What about Transfer?",
+   "gold": {
+    "Transit2": "included"
+   },
+   "kind": "follow",
+   "prior": "What is Transit Fare?",
+   "conflict": false
+  },
+  {
+   "q": "Compare Transit Baggage and Accessibility",
+   "gold": {
+    "Transit3": "2 bags",
+    "Transit4": "ramp"
+   },
+   "kind": "multi",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Transit Accessibility appeal procedure?",
+   "gold": {},
+   "kind": "unanswerable",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Which Transit Departure applies to my particular situation?",
+   "gold": {},
+   "kind": "ambiguous",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Transit carbon footprint?",
+   "gold": {},
+   "kind": "unanswerable",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "Compare Transit Frequency, Transfer, Baggage, Accessibility, Departure",
+   "gold": {
+    "Transit1": "15 minutes",
+    "Transit2": "included",
+    "Transit3": "2 bags",
+    "Transit4": "ramp",
+    "Transit5": "08:00"
+   },
+   "kind": "comparison",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Transit Route?",
+   "gold": {
+    "Transit8": "R4"
+   },
+   "kind": "numeric",
+   "prior": "",
+   "conflict": false
+  },
+  {
+   "q": "What is the Transit Distance?",
+   "gold": {
+    "Transit9": "25 km"
+   },
+   "kind": "numeric",
+   "prior": "",
+   "conflict": false
+  }
+ ]
+}

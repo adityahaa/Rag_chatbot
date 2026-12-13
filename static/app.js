@@ -5,8 +5,8 @@ const escapeHTML=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function message(text,error=false){$('message').textContent=text;$('message').className=error?'error':'';$('message').hidden=false;document.querySelectorAll('.dialog-error').forEach(el=>el.remove());if(error){const dialog=document.querySelector('dialog[open]');if(dialog){const p=document.createElement('p');p.className='dialog-error';p.setAttribute('role','alert');p.textContent=text;dialog.appendChild(p);}}}
 async function api(path,body,method){const options={method:method||(body?'POST':'GET')};if(body instanceof FormData)options.body=body;else if(body){options.headers={'Content-Type':'application/json'};options.body=JSON.stringify(body);}const r=await fetch('/api/'+path,options);if(!r.ok){let text;try{text=(await r.json()).detail;}catch{text='The local request failed. Check that the Python server is running.';}throw Error(typeof text==='string'?text:JSON.stringify(text));}return r.json();}
 async function act(fn){try{await fn();}catch(e){message(e.message,true);}}
-const titles={intelligence:['Product intelligence','Compare what’s documented. See what’s missing. Decide with context.'],decision:['Vendor decision support','Your requirements. Your priorities. An assessment you can inspect.'],brief:['Decision brief','Make the reasoning visible, editable, and easy to share.'],sources:['Source library','Build a traceable foundation for your comparison.']};
-async function navigate(next){if(!titles[next])return;view=next;document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==next+'-view');document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===next));$('page-title').textContent=titles[next][0];$('page-description').textContent=titles[next][1];$('crumb').textContent=titles[next][0];if(next==='brief')$('brief-editor').value=(await api('brief')).text;if(next==='decision')renderDecision();}
+const titles={performance:['Performance','Frozen local benchmark and workload assumptions'],intelligence:['Document Q&A','Ask across files, compare versions and verify the source.'],decision:['Vendor decision support','Your requirements. Your priorities. An assessment you can inspect.'],brief:['Decision brief','Make the reasoning visible, editable, and easy to share.'],sources:['Source library','Build a traceable foundation for your comparison.']};
+async function navigate(next){if(!titles[next])return;view=next;if(next==='performance')await performanceView();document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==next+'-view');document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.view===next));$('page-title').textContent=titles[next][0];$('page-description').textContent=titles[next][1];$('crumb').textContent=titles[next][0];if(next==='brief')$('brief-editor').value=(await api('brief')).text;if(next==='decision')renderDecision();}
 function render(){
  const signature=state.documents.map(d=>d.id).sort().join('|');if(renderedSources!==null&&signature!==renderedSources){$('answer').textContent='Sources changed. Run your question again to retrieve evidence from this workspace.';}renderedSources=signature;
  $('source-count').textContent=state.documents.length;
@@ -14,9 +14,13 @@ function render(){
  $('stats').innerHTML=[['Products in view',state.matrix.products.length,'Across your current evidence','◇',''],['Sources connected',state.documents.length,'File, date and location retained','▱',''],['Information gaps',missing,'Attributes needing more evidence','◌','warn'],['Statements to reconcile',conflicts,'Different values, plans or dates','⇄','warn']].map(([title,note,sub,icon,cl])=>`<div class="stat ${cl}"><div class="stat-title">${title}<span>${icon}</span></div><strong>${note}</strong><small>${sub}</small></div>`).join('');
  const synthetic=state.documents.filter(d=>d.synthetic).length;$('demo-banner').querySelector('span:nth-child(2)').textContent=!state.documents.length?'Explore three fictional software vendors. All features, prices and terms are invented.':synthetic===state.documents.length?'You are viewing fictional documents. All features, prices and terms are invented.':synthetic?`${synthetic} synthetic source(s) are mixed with other uploads. Check each source’s label.`:'You are viewing uploaded documents. Review the source scope, dates, and permissions.';
  $('demo-banner').querySelector('.demo-tag').textContent=!state.documents.length||synthetic===state.documents.length?'SYNTHETIC DEMO':synthetic?'MIXED SOURCES':'YOUR DOCUMENTS';
- renderTable();renderSources();
+ $('persist').textContent=state.saved?'Remove saved copy':'Save library for 7 days';
+ const old=$('scope').value;
+ $('scope').replaceChildren(new Option('All documents',''),...state.documents.map(d=>new Option(d.name,d.id)));
+ if(state.documents.some(d=>d.id===old))$('scope').value=old;
+ showChat();renderTable();renderSources();
  if(view==='decision')renderDecision();
- $('model-status').textContent=`MiniLM embeddings: ${state.semantic_ready?'downloaded':'missing'} · FLAN-T5-small: ${state.generator_ready?'downloaded':'missing'}. Presence is checked here; inference is checked when you search.`;
+ $('model-status').textContent=`MiniLM embeddings: ${state.semantic_ready?'downloaded':'missing'} · Qwen 0.5B: ${state.generator_ready?'downloaded':'missing'}. Presence is checked here; inference is checked when you search.`;
 }
 function renderTable(){const m=state.matrix,filter=$('status-filter').value;let fields=m.fields.filter(f=>filter==='all'||m.cells.some(c=>c.field===f&&c.status===filter));if(!m.products.length){$('comparison').innerHTML='<tbody><tr><td class="no-data">Add sources or load the synthetic demo to start your comparison.</td></tr></tbody>';return;}if(!fields.length){$('comparison').innerHTML='<tbody><tr><td class="no-data">No attributes match this filter.</td></tr></tbody>';return;}
  $('comparison').innerHTML=`<thead><tr><th>ATTRIBUTE<br><small>Click a value to review</small></th>${m.products.map(p=>`<th><strong>${escapeHTML(p)}</strong><small>${state.documents.filter(d=>d.product===p).length} source(s) · ${state.documents.filter(d=>d.product===p).every(d=>d.synthetic)?'Synthetic':'Uploaded'}</small></th>`).join('')}</tr></thead><tbody>${fields.map(f=>`<tr><td>${escapeHTML(f)}</td>${m.products.map(p=>{const c=m.cells.find(c=>c.product===p&&c.field===f);return `<td><button class="cell ${c.status}" data-cell="${escapeHTML(c.key)}" aria-label="Review ${escapeHTML(p)} ${escapeHTML(f)}"><span class="value">${escapeHTML(c.value||'Not documented')}${c.status==='conflict'?'<span class="status-label">Needs review</span>':''}</span><small>${c.status==='reviewed'?'✓ Reviewed · original sources retained':c.evidence.length?`${c.evidence.length} excerpt(s) · ${escapeHTML([...new Set(c.evidence.map(e=>e.source_date||'Date unknown'))].join(', '))}`:'Add evidence or a manual review'}</small></button></td>`;}).join('')}</tr>`).join('')}</tbody>`;
@@ -35,10 +39,48 @@ $('new-workspace').onclick=()=>act(async()=>{if(state.documents.length&&!confirm
 $('load-case').onclick=()=>act(async()=>{if(state.documents.length&&!confirm('Replace this workspace with the public case-study notes? Export any work to keep first.'))return;state=await api('case',{});render();await navigate('intelligence');message('Public SaaS case loaded: AI-assisted source-linked notes, accessed 2026-11-05. Publication dates are unknown. Check the originals before deciding.');});
 $('upload-form').onsubmit=e=>{e.preventDefault();act(async()=>{const b=$('upload-submit');b.disabled=true;b.textContent='Reading documents…';try{const form=new FormData(e.target);form.delete('synthetic');form.append('synthetic',e.target.synthetic.checked?'true':'false');for(const f of $('files').files)form.append('files',f);state=await api('upload',form);render();$('upload-dialog').close();e.target.reset();message('Sources added. Review extracted values and gaps in the comparison table.');await navigate('intelligence');}finally{b.disabled=false;b.textContent='Add & extract evidence →';}});};
 $('review-form').onsubmit=e=>{e.preventDefault();act(async()=>{state=await api('review',{key:activeKey,value:$('review-value').value,note:$('review-note').value,confirmed:$('review-confirmed').checked});render();$('evidence-dialog').close();message('Review saved. Original source excerpts are retained.');});};
-$('ask-form').onsubmit=e=>{e.preventDefault();act(async()=>{const b=$('ask-submit');b.disabled=true;b.textContent='Searching…';try{const answer=await api('ask',{query:$('question').value,method:$('retrieval').value,generation:$('generation').checked,k:3});$('answer').innerHTML=`<p><strong>${answer.mode==='local_model_draft'?'Experimental local draft':'Retrieved evidence'}</strong><br>${escapeHTML(answer.text)}</p>${answer.warning?`<p>${escapeHTML(answer.warning)}</p>`:''}${answer.citations.map((c,i)=>excerpt(c,i+1)).join('')}<p>Retrieval + optional generation: ${answer.retrieval_ms} ms after index construction. ${answer.input_tokens?`Model tokens: ${answer.input_tokens} in / ${answer.output_tokens} out.`:''} Retrieval scores are relevance signals, not truth probabilities.</p>`;}finally{b.disabled=false;b.textContent='Search ↗';}});};
+function showChat(){
+ const h=escapeHTML;
+ $('answer').innerHTML=[...state.history].reverse().map(a=>`<article class="turn"><h3>${h(a.query)}</h3><p>${h(a.text)} ${h(a.warning)}</p>
+ ${a.rows.length?`<div class="table-wrap"><table><thead><tr><th>Document</th><th>Source wording</th></tr></thead><tbody>${a.rows.map(r=>`<tr><td>${h(r.doc)}</td><td>${h(r.quote)} <b>[${r.source}]</b> ${r.difference?' · Review differences in date, units or scope':''}${r.shared?' · Repeated across files':''}</td></tr>`).join('')}</tbody></table></div>`:''}
+ ${a.gaps.length?'<p>Unmatched terms in retrieved excerpts</p>'+a.gaps.map(h).join('<br>'):''}
+ <details><summary>Inspect ${a.citations.length} passages · ${h(a.method)} · ${a.probes} extra searches · ${a.retrieval_ms} ms${a.follow?' · follow-up':''}</summary>${a.citations.map((c,i)=>excerpt(c,i+1)).join('')}</details><button class="small-btn" data-vote="true" data-turn="${h(a.turn)}">Helpful</button> <button class="small-btn" data-vote="false" data-turn="${h(a.turn)}">Needs work</button></article>`).join('')||'<p>Load the demo or add documents to begin. Last ten turns retained.</p>';
+}
+$('save-chat').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state.history,null,2)],{type:'application/json'}));a.download='conversation.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('ask-form').onsubmit=e=>{e.preventDefault();act(async()=>{
+ const b=$('ask-submit'),current=state;b.disabled=true;b.textContent='Searching...';
+ try{
+ const a=await api('ask',{query:$('question').value,scope:$('scope').value,method:({fast:'keyword',balanced:'hybrid',thorough:'adaptive'})[$('retrieval').value]||$('retrieval').value,k:['balanced','thorough'].includes($('retrieval').value)?6:3,generation:$('generation').checked});
+ if(state===current){state.history=[...state.history,a].slice(-10);showChat();$('question').value='';}
+ }finally{b.disabled=false;b.textContent='Ask';}
+});};
 $('criteria').addEventListener('change',e=>{if(e.target.dataset.role==='field'){collectCriteria();renderCriteria();}});
 $('add-criterion').onclick=()=>{collectCriteria();criteriaDraft.push({field:state.matrix.fields.find(f=>!criteriaDraft.some(c=>c.field===f))||'Support',requirement:'',weight:10});renderCriteria();};
 $('save-priorities').onclick=()=>act(async()=>{collectCriteria();const ratings={};document.querySelectorAll('[data-rating]').forEach(el=>{ratings[el.dataset.rating]=el.value===''?null:Number(el.value);});state=await api('priorities',{criteria:criteriaDraft,ratings,notes:$('decision-notes').value});render();message('Priorities saved. Scores include only reviewed and rated information.');});
 $('save-brief').onclick=()=>act(async()=>{await api('brief',{text:$('brief-editor').value});message('Brief edits saved in this local workspace. Export to keep a copy.');});
 $('export-brief').onclick=e=>{e.preventDefault();act(async()=>{await api('brief',{text:$('brief-editor').value});location.href='/api/export/brief';});};
 act(async()=>{state=await api('state');render();});
+
+$('persist').onclick=()=>act(async()=>{
+ if(!state.saved&&!confirm('Save extracted text on this computer for seven days? Embeddings may remain after deletion. Only this browser cookie restores documents.'))return;
+ state=await api('library?save='+(!state.saved),{});render();message(state.saved?'Library saved. Conversation remains temporary.':'Saved document copy removed.');
+});
+$('answer').addEventListener('click',e=>{
+ const b=e.target.closest('[data-vote]');if(!b)return;
+ act(async()=>{await api('vote?turn='+encodeURIComponent(b.dataset.turn)+'&value='+b.dataset.vote,{});message('Feedback recorded locally.');});
+});
+async function performanceView(){
+ const {summary,scale}=await api('performance');
+ const pct=x=>(100*x).toFixed(1)+'%';
+ $('measurements').innerHTML='<table><thead><tr><th>Configuration</th><th>Recall @3</th><th>Complete</th><th>Strict</th><th>Mean ms</th><th>Peak MiB</th></tr></thead><tbody>'+Object.entries(summary).map(([k,r])=>`<tr><td>${escapeHTML(k)}</td><td>${pct(r.r3)}</td><td>${pct(r.complete)}</td><td>${pct(r.correct)}</td><td>${r.ms.toFixed(1)}</td><td>${r.peakMiB}</td></tr>`).join('')+'</tbody></table>';
+ $('volume').textContent=scale.map(([n,i,q,m])=>n+' files / '+i+' ms index / '+q.toFixed(1)+' ms search / '+m+' MiB peak').join(' | ');
+ const inputs=$('assumptions');if(inputs.children.length)return;
+ for(const [label,v] of Object.entries({'Documents indexed':159,'Queries':1000,'Active watts':45,'USD per kWh':0.15,'Hardware USD/month':10,'Maintenance hours':1,'USD per hour':15,'Cloud USD/query':0.01,'Cloud USD/document':0.002})){
+ const l=document.createElement('label');l.textContent=label;const n=document.createElement('input');n.type='number';n.min=0;n.step='any';n.value=v;l.append(n);inputs.append(l);}
+ inputs.oninput=()=>{
+ const [d,q,w,e,h,t,r,c,f]=Array.from(inputs.querySelectorAll('input'),n=>Math.max(0,Number(n.value)));
+ const power=(d*scale[2][1]/scale[2][0]+q*summary.hybrid6.ms)/3600000*w/1000*e;
+ $('cost-result').textContent='Local API $0 / electricity $'+power.toFixed(4)+' / total $'+(power+h+t*r).toFixed(2)+' / hypothetical cloud usage $'+(q*c+d*f).toFixed(2);};inputs.oninput();
+}

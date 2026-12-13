@@ -1,0 +1,111 @@
+{
+  "cases": [
+    [
+      "FastAPI copyright",
+      {
+        "fastapi": "2018"
+      }
+    ],
+    [
+      "pypdf binary form",
+      {
+        "pypdf": "must reproduce"
+      }
+    ],
+    [
+      "pypdf endorse products",
+      {
+        "pypdf": "prior written permission"
+      }
+    ],
+    [
+      "FastAPI sell copies",
+      {
+        "fastapi": "sell copies"
+      }
+    ],
+    [
+      "Compare warranty",
+      {
+        "fastapi": "WITHOUT WARRANTY",
+        "pypdf": "IMPLIED WARRANTIES"
+      }
+    ],
+    [
+      "Which copyright notices must be retained?",
+      {
+        "fastapi": "above copyright",
+        "pypdf": "retain the above"
+      }
+    ],
+    [
+      "River delay",
+      {
+        "note0": "6 h",
+        "note1": "9 h"
+      }
+    ],
+    [
+      "Compare zone and delay",
+      {
+        "note0": "6 h|West",
+        "note1": "9 h|West",
+        "note2": "4 h|East",
+        "note3": "3 h|North",
+        "note4": "7 h|South"
+      }
+    ],
+    [
+      "Cloud and Lake quota",
+      {
+        "note2": "40"
+      }
+    ],
+    [
+      "Which zone has the shortest delay?",
+      {
+        "note3": "North|3 h"
+      }
+    ],
+    [
+      "Compare Brook and Cloud zone",
+      {
+        "note2": "East",
+        "note3": "North"
+      }
+    ],
+    [
+      "River quota",
+      {}
+    ],
+    [
+      "FastAPI expiration date",
+      {}
+    ],
+    [
+      "Satellite bandwidth",
+      {}
+    ]
+  ],
+  "docs": {
+    "fastapi.txt": "a64a12222fa7705979e2bfb19888cf5b757c39b263124afae1626131d42e8cbc",
+    "pypdf.txt": "0191f0a85587780fa452c1a0785868ff2e44f6a0c1136221c824fb6b73009cc7",
+    "note0.txt": "8622306fda4c512d3326d9187a0ea52520a8ed76e8aeea153842aeb8691be412",
+    "note1.txt": "e08ae6f642b06451f69479a12b6c7164bc1454c9163bf0550abb58695218705f",
+    "note2.txt": "7240ff95f49a5ff227201d6c2fd53a085838b6f281d4e1098a6db4c8c7539517",
+    "note3.txt": "f857562be72ed0e76012199057ea942eb850e9e24431bece891c24ceb73cdc38",
+    "note4.txt": "c2b97d7e5d8e2406520778de09440dc4e6da6bd02a9d8a2d621a17092540368f"
+  },
+  "code": {
+    "run.py": "c327e4a28baac0b86279788cf8612a273c50ebd071a2da19115de212381aadbe",
+    "decisions.py": "5b752b5e37a48ebd17badb259bc28115fe66e363f78a1faaa29fb060aaff1958",
+    "documents.py": "afe849e7d75ed635fae70bf6e8c03261e94c23f23fda66c2bcf1d08ac73dfb26",
+    "evidence.py": "afe04faa88441f746e090b446c321cd39dde4c883c77c2cafe60cf45f75ce78e",
+    "generation.py": "fcd2743d115bad66faf565e79620d3621c4fa96c4cec92d62004364d5e9dc2c5",
+    "local_v2.py": "9319834e6f0a58d442aabcb7ed01bf2c043d1964a95bf115807705b4f22c0f7c",
+    "qa.py": "f67d45297040f8535313d88e0d601909e0ad2ef392a02529bbe6de54c9d473e2",
+    "retrieval.py": "1140e88e84b6ba078fdfc7ca695077886ac001060f1754948ef111e1f9983984",
+    "server.py": "b24d28f149a54427b953bd09eea62eeb777b75a4fa82fbaf1ec44c1d0235738a",
+    "__init__.py": "095f3342234ba72cccd3134b3ecfadfb97da7aac8c64c1a6e833a9183da9d094"
+  }
+}

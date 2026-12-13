@@ -23,6 +23,8 @@ def safe_url(value: str) -> str:
 def parse_document(name: str, data: bytes, product: str = '', source_url: str = '',
                    source_date: str = '', synthetic: bool = False) -> dict:
     name = name.replace('\\', '/').split('/')[-1]
+    if not name.strip() or len(name)>200 or any(ord(c)<32 or c in ':*?"<>|' for c in name):
+        raise InputError('Invalid document name.')
     if not data or len(data) > MAX_BYTES:
         raise InputError('Use a nonempty file smaller than 10 MB.')
     if source_date:
@@ -60,6 +62,7 @@ def parse_document(name: str, data: bytes, product: str = '', source_url: str = 
             warnings.append('DOCX page numbers are unavailable; paragraph/table text is retained.')
         elif suffix in ('.txt', '.md', '.csv', '.json'):
             text = data.decode('utf-8-sig')
+            if '\x00' in text: raise InputError('Binary content in text file.')
             if suffix == '.json':
                 value = json.loads(text)
                 if isinstance(value, dict):
@@ -96,13 +99,26 @@ def chunk_documents(documents: list[dict], size: int = 1000, overlap: int = 200)
     for doc in documents:
         for page in doc['pages']:
             text=page['text']
-            for start in range(0,len(text),size-overlap):
-                content=text[start:start+size]
+            start=0
+            section=page['section']
+            while start<len(text):
+                if text[start]=='#':
+                    section=text[start:start+120].split('\n',1)[0]
+                end=min(start+size,len(text))
+                heading=text.find('\n#',start,end)
+                if heading>=0: end=heading+1
+                elif end<len(text):
+                    for delimiter in ('\n\n','\n','. '):
+                        pos=text.rfind(delimiter,start+size//3,end)
+                        if pos>=0:
+                            end=pos+len(delimiter)
+                            break
+                content=text[start:end]
                 if content.strip():
                     chunks.append(dict(id=f"{doc['id']}:{page['page'] or 0}:{start}", text=content,
                         doc_id=doc['id'], name=doc['name'], product=doc['product'],
                         source_url=doc['source_url'], source_date=doc['source_date'], synthetic=doc['synthetic'],
-                        page=page['page'], section=page['section'], start=start, end=start+len(content)))
-                if start+size >= len(text):
-                    break
+                        page=page['page'], section=section, start=start, end=start+len(content)))
+                if len(chunks)>5000: raise InputError('Too many sections. Split the workspace.')
+                start=end if end==len(text) or content.endswith(('\n','. ')) else end-overlap
     return chunks
